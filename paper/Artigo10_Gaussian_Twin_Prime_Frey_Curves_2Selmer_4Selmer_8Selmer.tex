@@ -1,0 +1,736 @@
+\documentclass[11pt,a4paper]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[expansion=false]{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[margin=1.0in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=green!45!black,urlcolor=blue!60!black,
+  pdftitle={Gaussian Twin-Prime and Thickened Frey Elliptic Curves over Q(i): Twist-Free Root Numbers, Complete 2-Selmer Tables, Closed-Form Quartic 4-Selmer Laws, and Unconditional 8-Selmer Certificates of (Z/4Z)^2 <= Sha},
+  pdfauthor={Leonardo Arzeno}]{hyperref}
+
+\numberwithin{equation}{section}
+\emergencystretch=1.5em
+\raggedbottom
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\OO}{\mathcal{O}}
+\newcommand{\Sha}{\mathrm{Sha}}
+\newcommand{\Sel}{\mathrm{Sel}}
+\newcommand{\CT}{\mathrm{CT}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Norm}{\mathrm{N}}
+\newcommand{\qsym}[2]{\left[\frac{#1}{#2}\right]_2}
+\newcommand{\qsymF}[3]{\left[\frac{#1}{#2}\right]_{2,\,#3}}
+\newcommand{\hilb}[3]{\bigl(#1,\,#2\bigr)_{#3}}
+
+\title[Gaussian Twin-Prime and Thickened Frey Curves over {$\Q(i)$}]{Gaussian Twin-Prime and Thickened Frey Elliptic Curves over $\Q(i)$:\\
+Twist-Free Root Numbers, Complete $2$-Selmer Tables,\\
+Closed-Form Quartic $4$-Selmer Laws, and Unconditional\\
+$8$-Selmer Certificates of $(\Z/4\Z)^2 \subseteq \Sha$}
+
+\author{Leonardo Arzeno}
+\thanks{ORCID: \href{https://orcid.org/0009-0006-0536-4673}{0009-0006-0536-4673}. Standalone companion verification scripts \texttt{verify\_artigo10\_gaussian\_frey.py} and \texttt{certify\_artigo10\_8selmer.py} (PARI/GP via \texttt{cypari}) accompany this manuscript and check the $384$ covering-ball root numbers, $2$- and $4$-Selmer tables, regulators, $8$-Selmer certificates, and exact analytic exponent balances. AI coding and writing assistants were used during computation, code generation, and manuscript drafting.}
+\date{December 30, 2026}
+
+\subjclass[2020]{Primary 11G05; Secondary 11G40, 11R16, 11N36, 11Y50}
+\keywords{Gaussian twin primes, Frey elliptic curves over $\Q(i)$, root numbers in residue characteristic $2$, Krasner's lemma, $2$-Selmer groups, $4$-Selmer Cassels--Tate pairing, $8$-Selmer descent, Tate--Shafarevich group, quadratic large sieve}
+
+\begin{document}
+
+\begin{abstract}
+Over $\Q$, the twin-prime elliptic curve $E_p : y^2 = x(x - 2)(x - p)$ and its thickened family $E^{(p, q_0)} : y^2 = x(x - p)(x + 2q_0)$ have been studied extensively~\cite{QiuZhang2002,Hatley2009,Joshi2025,Chen2026,Arzeno2026A5,Arzeno2026A7,Arzeno2026A8,Arzeno2026A9,Arzeno2026AB}. We develop the corresponding arithmetic and analytic theory over the imaginary quadratic field $K = \Q(i)$ (ring of integers $\Z[i]$, unique even prime $\lambda = 1 + i$) for the Gaussian twin-prime Frey curves
+\[
+  E_{\varpi, h} / \Q(i) \;:\; y^2 = x(x - h)(x - \varpi) \qquad (h \in \{1 + i,\; 2\})
+\]
+attached to odd primary Gaussian twin primes $(\varpi, \varpi' = \varpi - h)$, and for the thickened Gaussian Frey curves
+\[
+  E^{(\varpi, \varpi_0)}_h / \Q(i) \;:\; y^2 = x(x - \varpi)(x + h\varpi_0)
+\]
+attached to odd primary Gaussian prime triples $(\varpi, \varpi_0, \rho = \varpi + h\varpi_0)$. Because $-1 = i^2$ is a square in $\Q(i)$ and Gaussian quadratic reciprocity is symmetric without sign factors, several phenomena simplify strictly beyond the rational case. Without assuming GRH, BSD, or any open conjecture, we establish five main results:
+\begin{enumerate}
+  \item \emph{Exact local root numbers at $\lambda = 1 + i$ and twist-free Gaussian Pellet--Frey--Chowla identities (Theorem~\ref{thm:rootno}):} Although $E_{\alpha, 2}$ and $E^{(\alpha, \alpha_0)}_2$ have Kodaira type $\mathrm{I}_2^*$ at $\lambda$, both satisfy $v_\lambda(j) = +12 > 0$ (potentially good reduction in residue characteristic $2$), separated by $v_\lambda(c_6) \ge 15$ versus $v_\lambda(c_6) = 14$. Uniform Newton-polygon analysis of the $3$-division polynomial $\psi_3(x)$ proves a Krasner--Hensel stability radius $M = 9$ (modulo $\lambda^9$), and exhaustive verification of all $64 + 256 + 64 = 384$ covering balls proves $w_\lambda(E_{\alpha, 2}) \equiv -1$, $w_\lambda(E^{(\alpha, \alpha_0)}_2) \equiv +1$, and $w_\lambda(E_{\alpha, 1+i}) = -(-1)^{(a - b - 1)/4}$ ($\alpha = a + bi$ primary). Consequently, for every odd squarefree primary pair $(\alpha, \alpha - 2)$,
+  \[
+    w\bigl(E_{\alpha, 2} / \Q(i)\bigr) \;=\; \mu_{\Z[i]}(\alpha)\,\mu_{\Z[i]}(\alpha - 2)
+  \]
+  with \emph{no residual $2$-adic or Jacobi twist} (hence $w(E_{\varpi, 2}/\Q(i)) \equiv +1$ for $100\%$ of Gaussian twin pairs), while for odd primary prime triples $(\varpi, \varpi_0, \varpi + 2\varpi_0)$,
+  \[
+    w\bigl(E^{(\varpi, \varpi_0)}_2 / \Q(i)\bigr) \;=\; +\qsym{\varpi}{\varpi_0}.
+  \]
+  \item \emph{Complete $2$-Selmer classification mod $(1 + i)^5$ and $75\%$ first-descent rank-$0$ resolution (Theorem~\ref{thm:sel2_twin}):} Every curve in both families satisfies $E(\Q(i))[4] = E(\Q(i))[2] \cong (\Z/2\Z)^2$, and $\Sel_2(E_{\varpi, h}/\Q(i))$ is completely determined by $\varpi \bmod (1 + i)^5 = 4 + 4i$. For $h = 2$, \emph{three of the four} classes ($75\%$, versus $25\%$ over $\Q$) satisfy $s_2 = 0$, proving unconditionally $\operatorname{rank} E_{\varpi, 2}(\Q(i)) = 0$ and $\Sha[2] = 0$; for $h = 1 + i$, the four classes mirror Qiu--Zhang ($25\%$ proved rank~$0$, $50\%$ exact corank~$1$, $25\%$ with $s_2 = 2$). In both families, $\varpi \equiv 1 \pmod{\lambda^5}$ is the sole open class.
+  \item \emph{Two closed-form quartic $4$-Selmer / Gaussian Barrucand--Cohn laws (Theorem~\ref{thm:sel4}):} For $\varpi \equiv 1 \pmod{\lambda^5}$, Hensel's lemma $1 + \lambda^5\Z_2[i] \subset (\Q_2(i)^\times)^2$ kills the dyadic and $\varpi$-adic Cassels--Tate factors identically, collapsing the entire $4$-Selmer pairing to a single explicit quadratic symbol over class-number-$1$ quartic fields:
+  \[
+    \langle \alpha, \beta \rangle_{\CT}(E_{\varpi, 1+i})
+    = \qsymF{\zeta_8(\zeta_8 + 1)(U - \zeta_8 V)}{\mathfrak{P}'}{\Q(\zeta_8)}
+    \qquad (\varpi = U^2 - i V^2),
+  \]
+  \[
+    \langle \alpha, \beta \rangle_{\CT}(E_{\varpi, 2})
+    = \qsymF{1 - \zeta_8}{\mathfrak{P}'}{\Q(\zeta_8)}\,\qsymF{-i\theta(R - \theta S)}{\mathfrak{Q}'}{M_4}
+    \qquad (i\varpi = R^2 - (1 - i)S^2),
+  \]
+  where $M_4 = \Q(i, \theta)$ with $\theta = \sqrt{1 - i}$ ($h(M_4) = 1$). Both laws are proved completely and proven invariant under all choices of $\mathfrak{P}', \mathfrak{Q}'$ and norm-$1$ units, resolving $30/46$ ($65.2\%$) of the open class for $h = 1 + i$ and $16/36$ ($44.4\%$) for $h = 2$ (yielding $75\% + 25\% \cdot \frac{16}{36} \approx 86.1\%$ proved rank~$0$ in our $h = 2$ sample, versus the $87.5\%$ heuristic under $50/50$ $4$-Selmer equidistribution).
+  \item \emph{Purely algebraic $8$-Selmer certificates of $\Sha[2^\infty] \cong (\Z/4\Z)^2$ over $\Q(i)$ (Theorem~\ref{thm:sel8}):} On the $2$-isogenous curve $E' = E_{\varpi, 1+i}/\langle(0, 0)\rangle$ over $L' = \Q(i, \sqrt{(1+i)\varpi})$ (degree~$4$ over $\Q$, certified GRH-free via \texttt{bnfcertify}~$= 1$), exact $2$-descent and Galois-invariant three-conic Cassels--Tate pairing prove unconditionally (0 GRH, 0 BSD) that $\operatorname{rank} E_{\varpi, 1+i}(\Q(i)) = 0$ and $\Sha(E_{\varpi, 1+i}/\Q(i))[2^\infty] \cong (\Z/4\Z)^2$ for $\varpi \in \{-3 - 20i,\; 25 - 24i,\; -31 + 16i\}$ (validated on three positive-rank controls---one proved rank~$2$ and two proved rank~$\ge 1$ with $L(1) = 0$, including inert $\varpi' = 23i$---and matching exact BSD $\#\Sha_{\mathrm{an}} = 16.00000$). We also exhibit explicit unconditional rank-$2$ certificates with regulators for $E_{9-16i, 1+i}$, $E_{1+16i, 2}$, and $E_{1+40i, 2}$.
+  \item \emph{Complete $32$-cell $2$-Selmer tables and unconditional equidistribution for thickened Gaussian Frey curves (Theorem~\ref{thm:thick}):} For $E^{(\varpi, \varpi_0)}_2$, the $32$-cell table collapses to a three-line formula mod~$4$ with \emph{zero} $s_2 = 3$ cells ($12.5\%$ proved rank~$0$, $50\%$ exact corank~$1$, $37.5\%$ with $s_2 = 2$, average $|\Sel_2| = 10.5$); for $E^{(\varpi, \varpi_0)}_{1+i}$, it reproduces the exact $(25\%, 43.75\%, 25\%, 6.25\%)$ profile of $E^{(p, q_0)}/\Q$ (average $10.5$). Combining Vaughan's identity in $\Z[i]$ with the Goldmakher--Louvel--Onodera quadratic large sieve proves unconditional power-saving $2$-Selmer and root-number equidistribution for all $\frac{1}{2} < \theta < 1$ ($Q = X^\theta$). We also document the exact analytic frontier for $\frac{1}{3} < \theta \le \frac{1}{2}$ via complex Kuznetsov on $\mathrm{SL}_2(\Z[i])$.
+\end{enumerate}
+\end{abstract}
+
+\maketitle
+
+%==============================================================================
+\section{Introduction and Main Results}\label{sec:intro}
+
+Let $K = \Q(i)$ be the Gaussian field, with ring of integers $\OO = \Z[i]$, unit group $\OO^\times = \{\pm 1, \pm i\}$, class number $h(K) = 1$, discriminant $D_K = -4$, single complex infinite place $v_\infty$, and unique even prime $\lambda := 1 + i$ ($\Norm(\lambda) = 2$, $2 = -i\lambda^2$). Every odd Gaussian integer $\alpha \in \OO$ ($\lambda \nmid \alpha$) has a unique \emph{primary} associate
+\begin{equation}\label{eq:primary}
+  \alpha = a + b i \equiv 1 \pmod{\lambda^3}
+  \quad\Longleftrightarrow\quad
+  a \text{ odd},\quad b \text{ even},\quad a + b \equiv 1 \pmod 4,
+\end{equation}
+since $\lambda^3 = -2 + 2i$. Because $\OO/(\lambda) \cong \F_2$, an even shift $h \in \lambda\OO \setminus \{0\}$ preserves oddness, so two odd Gaussian primes $\varpi, \varpi' = \varpi - h$ can be separated already by the minimal even shift $h = \lambda = 1 + i$ (of norm~$2$), as well as by $h = 2 = -i\lambda^2$ (of norm~$4$).
+
+Over $\Q$, the twin-prime elliptic curve $E_p : y^2 = x(x - 2)(x - p)$ (of conductor $32pq$) and its thickened family $E^{(p, q_0)} : y^2 = x(x - p)(x + 2q_0)$ have been investigated via $2$-, $4$-, $8$-, and $16$-Selmer descents and analytic equidistribution~\cite{QiuZhang2002,Hatley2009,Joshi2025,Chen2026,Arzeno2026A5,Arzeno2026A7,Arzeno2026A8,Arzeno2026A9,Arzeno2026AB}. In the companion analytic work~\cite{Arzeno2026Zi}, we established the first unconditional level of distribution beyond $1/2$ for Gaussian primes in arithmetic progressions ($\theta = \frac{66}{107}$) together with quantitative Chen's theorem in $\Z[i]$. The purpose of the present paper is to bridge these two lines by establishing the complete explicit arithmetic theory---and unconditional analytic equidistribution---of the \emph{Gaussian twin-prime Frey curves}
+\begin{equation}\label{eq:E_twin}
+  E_{\varpi, h} / \Q(i) \;:\; y^2 \;=\; x(x - h)(x - \varpi),
+  \qquad h \in \{1 + i,\; 2\},
+\end{equation}
+and the \emph{thickened Gaussian Frey curves}
+\begin{equation}\label{eq:E_thick}
+  E^{(\varpi, \varpi_0)}_h / \Q(i) \;:\; y^2 \;=\; x(x - \varpi)(x + h\varpi_0),
+  \qquad h \in \{1 + i,\; 2\},
+\end{equation}
+where $\varpi, \varpi_0$ are odd primary Gaussian primes and $\varpi' := \varpi - h$ (resp.\ $\rho := \varpi + h\varpi_0$) is also an odd Gaussian prime.
+
+\subsection{Why \texorpdfstring{$\Q(i)$}{Q(i)} differs qualitatively from \texorpdfstring{$\Q$}{Q}}
+Working over $K = \Q(i)$ is not a mechanical transfer of the rational case. Three structural features of $\Q(i)$ alter both the root numbers and the Selmer hierarchy:
+\begin{itemize}
+  \item $-1 = i^2$ is a square in $K^\times$, so $\OO^\times / (\OO^\times)^2 = \{1, i\}$ (generated by $i$, with quadratic symbol $\qsym{i}{\alpha} = (-1)^{(\Norm(\alpha) - 1)/4}$ for primary $\alpha$);
+  \item Gaussian quadratic reciprocity is strictly symmetric with \emph{no sign factor}: $\qsym{\alpha}{\beta} = \qsym{\beta}{\alpha}$ for all coprime odd primary $\alpha, \beta \in \OO$;
+  \item the congruence $\Norm(\alpha - 2) = \Norm(\alpha) - 4(a - 1) \equiv \Norm(\alpha) \pmod 8$ forces $\qsym{2}{\alpha} = \qsym{2}{\alpha - 2}$ identically for every odd primary $\alpha$, eliminating all odd-prime Jacobi remainders at $h = 2$.
+\end{itemize}
+
+Table~\ref{tab:Q_vs_Qi} summarizes the resulting contrasts between $\Q$ and $\Q(i)$.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Invariant / Feature & $E_p/\Q$ ($h = 2$) & $E_{\varpi, 2}/\Q(i)$ ($h = 2$) & $E_{\varpi, 1+i}/\Q(i)$ ($h = 1 + i$) \\
+\midrule
+Even reduction type & $\mathrm{III}$ ($f_2 = 5$) & $\mathrm{I}_2^*$ ($f_\lambda = 6$, $v_\lambda(j) = +12$) & $\mathrm{III}$ ($f_\lambda = 9$, $v_\lambda(j) = +14$) \\
+Even local root number & $\left(\frac{-2}{p}\right)$ & $-1$ (constant!) & $-(-1)^{(a - b - 1)/4}$ \\
+Squarefree global $w(E)$ & $-\left(\frac{-2}{n}\right)\mu(n)\mu(n+2)$ & $\mu_{\Z[i]}(\alpha)\mu_{\Z[i]}(\alpha - 2)$ & twist mod~$8$ \\
+Twin-prime $w = +1$ fraction & $50\%$ & $\mathbf{100\%}$ & $50\%$ \\
+$1$st-descent rank~$0$ ($s_2 = 0$) & $25\%$ & $\mathbf{75\%}$ & $25\%$ \\
+Sole open class ($s_2 = 2$) & $p \equiv 1 \pmod 8$ & $\varpi \equiv 1 \pmod{\lambda^5}$ & $\varpi \equiv 1 \pmod{\lambda^5}$ \\
+$4$-Selmer auxiliary field(s) & $\Q(\sqrt{-2})$ ($h = 1$) & $\Q(\zeta_8)$ \& $M_4$ ($h = 1$) & $\Q(\zeta_8)$ ($h = 1$) \\
+\bottomrule
+\end{tabular}
+\caption{Structural comparison between rational and Gaussian twin-prime Frey curves.}
+\label{tab:Q_vs_Qi}
+\end{table}
+
+\subsection{Statements of the main theorems}
+
+\begin{theorem}[Exact local root numbers at $\lambda = 1 + i$ and twist-free Gaussian Pellet--Frey--Chowla identities]\label{thm:rootno}
+Let $\alpha = a + bi$ and $\alpha_0$ be odd primary Gaussian integers ($\alpha, \alpha_0 \equiv 1 \pmod{\lambda^3}$).
+\begin{enumerate}
+  \item[\textup{(i)}] At the even prime $\lambda = 1 + i$, all three families have \emph{potentially good reduction} in $\Q_2(i)$:
+  \begin{itemize}
+    \item $E_{\alpha, 2}$ has Kodaira type $\mathrm{I}_2^*$, conductor exponent $f_\lambda = 6$, $v_\lambda(j) = +12$, $v_\lambda(c_6) \ge 15$, and $w_\lambda(E_{\alpha, 2}) = -1$ identically;
+    \item $E^{(\alpha, \alpha_0)}_2$ has Kodaira type $\mathrm{I}_2^*$, $f_\lambda = 6$, $v_\lambda(j) = +12$, $v_\lambda(c_6) = 14$, and $w_\lambda(E^{(\alpha, \alpha_0)}_2) = +1$ identically;
+    \item $E_{\alpha, 1+i}$ has Kodaira type $\mathrm{III}$, $f_\lambda = 9$, $c_\lambda = 2$, $v_\lambda(j) = +14$, $v_\lambda(c_6) = 11$, and $w_\lambda(E_{\alpha, 1+i}) = -(-1)^{(a - b - 1)/4}$.
+  \end{itemize}
+  \item[\textup{(ii)}] For every odd squarefree primary $\alpha \in \Z[i]$ such that $\alpha - 2$ is also squarefree,
+  \begin{equation}\label{eq:pfc_zi_pure}
+    w\bigl(E_{\alpha, 2} / \Q(i)\bigr) \;=\; \mu_{\Z[i]}(\alpha)\,\mu_{\Z[i]}(\alpha - 2),
+  \end{equation}
+  where $\mu_{\Z[i]}$ is the M\"obius function on ideals of $\Z[i]$. In particular, $w(E_{\varpi, 2}/\Q(i)) = +1$ for every Gaussian twin-prime pair $(\varpi, \varpi - 2)$.
+  \item[\textup{(iii)}] For every odd squarefree pairwise-coprime triple $(\alpha, \alpha_0, \rho = \alpha + 2\alpha_0)$ with $\alpha, \alpha_0$ primary (so $-\rho \equiv 1 \pmod{\lambda^3}$ is primary),
+  \begin{equation}\label{eq:pfc_zi_thick}
+    w\bigl(E^{(\alpha, \alpha_0)}_2 / \Q(i)\bigr) \;=\; -\mu_{\Z[i]}(\alpha)\,\mu_{\Z[i]}(\alpha_0)\,\mu_{\Z[i]}(\alpha + 2\alpha_0)\,\qsym{\alpha}{\alpha_0}.
+  \end{equation}
+  In particular, for every odd Gaussian prime triple $(\varpi, \varpi_0, \varpi + 2\varpi_0)$ with $\varpi, \varpi_0$ primary, $w(E^{(\varpi, \varpi_0)}_2 / \Q(i)) = +\qsym{\varpi}{\varpi_0}$.
+\end{enumerate}
+\end{theorem}
+
+Note that every odd primary $\varpi \equiv 1 \pmod{\lambda^3}$ lies in exactly four residue classes modulo $\lambda^5 = 4 + 4i$, represented canonically by $\{1,\; 5,\; 3 + 2i,\; 7 + 2i\} \pmod{\lambda^5}$ (since adding $4 + 4i$ pairs $\{1, 5+4i\}$, $\{5, 1+4i\}$, $\{3+2i, 7+6i\}$, $\{7+2i, 3+6i\} \pmod 8$).
+
+\begin{theorem}[Complete $2$-Selmer classification mod $(1+i)^5$ and $4$-torsion rigidity]\label{thm:sel2_twin}
+Let $(\varpi, \varpi' = \varpi - h)$ be an odd Gaussian twin-prime pair with $\varpi$ primary and $h \in \{1 + i, 2\}$, and write $s_2(E) := \dim_{\F_2}(\Sel_2(E/\Q(i)) / E(\Q(i))[2])$.
+\begin{enumerate}
+  \item[\textup{(i)}] $E_{\varpi, h}(\Q(i))[4] = E_{\varpi, h}(\Q(i))[2] \cong (\Z/2\Z)^2$ (and likewise $E^{(\varpi, \varpi_0)}_h(\Q(i))[4] = E^{(\varpi, \varpi_0)}_h(\Q(i))[2]$).
+  \item[\textup{(ii)}] The $2$-isogeny Selmer dimensions $(s_\phi, s_{\hat\phi})$ and the full $2$-Selmer rank $s_2$ depend solely on $\varpi \bmod \lambda^5$:
+  \begin{center}
+  \small
+  \begin{tabular}{@{}lcc@{}}
+  \toprule
+  Class of $\varpi \pmod{\lambda^5}$ & $E_{\varpi, 2}/\Q(i)$: $(w;\, s_\phi, s_{\hat\phi}, s_2)$ & $E_{\varpi, 1+i}/\Q(i)$: $(w;\, s_\phi, s_{\hat\phi}, s_2)$ \\
+  \midrule
+  $\varpi \equiv 1 \pmod{\lambda^5}$ & $(+1;\, 3, 1, 2)$ ($\rho_2 \in \{0, 2\}$) & $(+1;\, 2, 2, 2)$ ($\rho_2 \in \{0, 2\}$) \\
+  $\varpi \equiv 7 + 2i \pmod{\lambda^5}$ & $(+1;\, 2, 0, 0)$ (rank~$0$, $\Sha[2]=0$) & $(+1;\, 2, 0, 0)$ (rank~$0$, $\Sha[2]=0$) \\
+  $\varpi \equiv 5 \pmod{\lambda^5}$ & $(+1;\, 2, 0, 0)$ (rank~$0$, $\Sha[2]=0$) & $(-1;\, 2, 1, 1)$ (exact corank~$1$) \\
+  $\varpi \equiv 3 + 2i \pmod{\lambda^5}$ & $(+1;\, 2, 0, 0)$ (rank~$0$, $\Sha[2]=0$) & $(-1;\, 2, 1, 1)$ (exact corank~$1$) \\
+  \bottomrule
+  \end{tabular}
+  \end{center}
+  \item[\textup{(iii)}] In the sole open class $\varpi \equiv 1 \pmod{\lambda^5}$, $\Sel_2(E_{\varpi, 1+i}/\Q(i))/E[2]$ is generated by $\alpha = (1, i, i)$ and $\beta = (1, \varpi', \varpi')$, while $\Sel_2(E_{\varpi, 2}/\Q(i))/E[2]$ is generated by $\alpha = (1, \varpi', \varpi') \equiv (i, i, 1) \pmod{E[2]}$ and $\beta = (\lambda, i\lambda, i)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Closed-form quartic $4$-Selmer / Gaussian Barrucand--Cohn laws]\label{thm:sel4}
+Let $(\varpi, \varpi' = \varpi - h)$ be an odd Gaussian twin-prime pair with $\varpi \equiv 1 \pmod{\lambda^5}$. Let $\Q(\zeta_8) = \Q(i, \sqrt{i})$ ($\zeta_8^4 = -1$, $\zeta_8^2 = i$) and $M_4 := \Q(i, \theta)$ where $\theta = \sqrt{1 - i}$ ($\theta^4 - 2\theta^2 + 2 = 0$); both quartic fields have class number~$1$.
+\begin{enumerate}
+  \item[\textup{(i)}] \emph{($h = 1 + i$):} Write $\varpi = U^2 - i V^2 = \Norm_{\Q(\zeta_8)/\Q(i)}(U + \zeta_8 V)$ with $U, V \in \Z[i]$. For either prime $\mathfrak{P}' \mid \varpi'$ of $\Q(\zeta_8)$, the Cassels--Tate pairing on $\Sel_2(E_{\varpi, 1+i}/\Q(i))/E[2] = \langle \alpha, \beta \rangle$ satisfies
+  \begin{equation}\label{eq:ct4_1i}
+    \langle \alpha, \beta \rangle_{\CT}\bigl(E_{\varpi, 1+i}/\Q(i)\bigr)
+    \;=\; \qsymF{\zeta_8(\zeta_8 + 1)(U - \zeta_8 V)}{\mathfrak{P}'}{\Q(\zeta_8)},
+  \end{equation}
+  independently of the choice of $\mathfrak{P}' \mid \varpi'$ and of the norm-$1$ unit ambiguity in $(U, V)$.
+  \item[\textup{(ii)}] \emph{($h = 2$):} Write $i\varpi = R^2 - (1 - i)S^2 = \Norm_{M_4/\Q(i)}(R + \theta S)$ with $R, S \in \Z[i]$. For any primes $\mathfrak{P}' \mid \varpi'$ of $\Q(\zeta_8)$ and $\mathfrak{Q}' \mid \varpi'$ of $M_4$, the Cassels--Tate pairing on $\Sel_2(E_{\varpi, 2}/\Q(i))/E[2] = \langle \alpha, \beta \rangle$ satisfies
+  \begin{equation}\label{eq:ct4_2}
+    \langle \alpha, \beta \rangle_{\CT}\bigl(E_{\varpi, 2}/\Q(i)\bigr)
+    \;=\; \qsymF{1 - \zeta_8}{\mathfrak{P}'}{\Q(\zeta_8)} \cdot \qsymF{-i\theta(R - \theta S)}{\mathfrak{Q}'}{M_4},
+  \end{equation}
+  independently of the choices of $\mathfrak{P}', \mathfrak{Q}'$ and of the norm-$1$ unit ambiguity in $(R, S)$.
+  \item[\textup{(iii)}] Whenever $\langle \alpha, \beta \rangle_{\CT} = -1$, we obtain unconditionally (without GRH or BSD) $\operatorname{rank} E_{\varpi, h}(\Q(i)) = 0$ and $\Sha(E_{\varpi, h}/\Q(i))[2^\infty] \cong (\Z/2\Z)^2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Unconditional $8$-Selmer certificates of {$\Sha[2^\infty] \cong (\Z/4\Z)^2$} and explicit rank-$2$ curves over {$\Q(i)$}]\label{thm:sel8}
+Without assuming GRH or BSD:
+\begin{enumerate}
+  \item[\textup{(i)}] For each of the three Gaussian twin-prime pairs
+  \[
+    \varpi \;\in\; \{-3 - 20i,\;\; 25 - 24i,\;\; -31 + 16i\}
+    \qquad (\Norm(\varpi) = 409,\; 1201,\; 1217),
+  \]
+  the curve $E_{\varpi, 1+i}/\Q(i)$ satisfies $s_4(E_{\varpi, 1+i}) = 2$, the $2$-isogenous curve $E' = E_{\varpi, 1+i}/\langle(0, 0)\rangle$ has $E'(\Q(i))_{\mathrm{tors}} = \Z/2\Z$, $s_2(E'/\Q(i)) = 2$, and non-trivial Cassels--Tate pairing $\langle \tilde\alpha, \tilde\beta \rangle_{\CT}(E'/\Q(i)) = -1$ (computed over $L' = \Q(i, \sqrt{(1+i)\varpi})$ certified GRH-free via \texttt{bnfcertify}~$= 1$). Consequently,
+  \[
+    \operatorname{rank} E_{\varpi, 1+i}(\Q(i)) = 0
+    \qquad\text{and}\qquad
+    \Sha\bigl(E_{\varpi, 1+i} / \Q(i)\bigr)[2^\infty] \;\cong\; (\Z/4\Z)^2.
+  \]
+  \item[\textup{(ii)}] The three curves $E_{9 - 16i, 1+i}$ ($\det H = 33.396275$), $E_{1 + 16i, 2}$ ($\det H = 23.265831$, integral points $P_1 = (1+7i, 15+15i)$, $P_2 = (1+41i, 145-145i)$), and $E_{1 + 40i, 2}$ ($\det H = 44.176778$, integral points $P_1 = (1-41i, 261+261i)$, $P_2 = (1+41i, 29-29i)$) all satisfy unconditionally $\operatorname{rank} E(\Q(i)) = 2$ and $\Sha(E/\Q(i))[2] = 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Thickened Gaussian Frey curves: complete $32$-cell tables and unconditional equidistribution for $\frac{1}{2} < \theta < 1$]\label{thm:thick}
+Let $(\varpi, \varpi_0, \rho = \varpi + h\varpi_0)$ be an odd primary Gaussian prime triple.
+\begin{enumerate}
+  \item[\textup{(i)}] \emph{Exact three-line $2$-Selmer law for $E^{(\varpi, \varpi_0)}_2/\Q(i)$:} Across all $32$ cells $(\varpi \bmod \lambda^5,\; \varpi_0 \bmod \lambda^5,\; \qsym{\varpi}{\varpi_0})$, $s_2(E^{(\varpi, \varpi_0)}_2)$ depends only on $\qsym{\varpi}{\varpi_0}$ and $\Norm(\varpi), \Norm(\varpi_0) \bmod 8$, with \emph{no} $s_2 = 3$ cells:
+  \begin{equation}\label{eq:thick_h2_law}
+    s_2\bigl(E^{(\varpi, \varpi_0)}_2 / \Q(i)\bigr) =
+    \begin{cases}
+      1 & \text{if } \qsym{\varpi}{\varpi_0} = -1 \quad (50.00\%,\text{ corank } 1), \\
+      0 & \text{if } \qsym{\varpi}{\varpi_0} = +1,\; \Norm(\varpi) \equiv \Norm(\varpi_0) \equiv 5 \pmod 8 \quad (12.50\%), \\
+      2 & \text{if } \qsym{\varpi}{\varpi_0} = +1,\; \Norm(\varpi) \equiv 1 \text{ or } \Norm(\varpi_0) \equiv 1 \pmod 8 \quad (37.50\%).
+    \end{cases}
+  \end{equation}
+  \item[\textup{(ii)}] \emph{Exact $32$-cell table for $E^{(\varpi, \varpi_0)}_{1+i}/\Q(i)$:} Across the $32$ cells, $s_2 = 0$ occurs in $8/32$ ($25.00\%$), $s_2 = 1$ in $14/32$ ($43.75\%$), $s_2 = 2$ in $8/32$ ($25.00\%$), and $s_2 = 3$ in $2/32$ ($6.25\%$). Both families share the exact cell average $\mathbb{E}[|\Sel_2|] = 10.5$.
+  \item[\textup{(iii)}] \emph{Unconditional power-saving equidistribution for $\frac{1}{2} < \theta < 1$:} Fix $\frac{1}{2} < \theta < 1$, let $Q = X^\theta$, and fix any primary classes $c, c_0 \pmod{\lambda^5}$ and $h \in \{1 + i, 2\}$. Then unconditionally,
+  \begin{equation}\label{eq:Tchi_Zi}
+  \begin{aligned}
+    T_{\chi;\, c, c_0}^{\Z[i]}(X, Q)
+    &\;:=\; \sum_{\substack{Q < \Norm(\varpi_0) \le 2Q \\ \varpi_0 \equiv c_0 \pmod{\lambda^5}}} \Lambda_{\Z[i]}(\varpi_0)
+    \sum_{\substack{X < \Norm(\varpi) \le 2X \\ \varpi \equiv c \pmod{\lambda^5}}} \Lambda_{\Z[i]}(\varpi)\,\Lambda_{\Z[i]}(\varpi + h\varpi_0)\,\qsym{\varpi}{\varpi_0} \\
+    &\;\ll_\theta\; X Q\, X^{-\delta_0(\theta)},
+  \end{aligned}
+  \end{equation}
+  with $\delta_0(\theta) := \frac{1}{9}\min\!\left(\frac{\theta - 1/2}{2},\; \frac{1 - \theta}{6}\right) > 0$. Consequently, as $X \to \infty$, $|\Sel_2(E^{(\varpi, \varpi_0)}_h/\Q(i))|$ equidistributes across all $32$ cells with exact average $10.5$, yielding asymptotically $12.5\%$ (for $h = 2$) and $25\%$ (for $h = 1 + i$) unconditionally proved rank-$0$ curves with $\Sha[2] = 0$, and $50\%$ (resp.\ $43.75\%$) exact corank-$1$ curves.
+\end{enumerate}
+\end{theorem}
+
+%==============================================================================
+\section{Potentially Good Reduction at \texorpdfstring{$\lambda = 1 + i$}{lambda = 1 + i}, Krasner--Hensel Stability, and Proof of Theorem~\ref{thm:rootno}}\label{sec:rootno}
+
+\subsection{Discriminants, odd local root numbers, and potentially good reduction at \texorpdfstring{$\lambda$}{lambda}}
+For $E : y^2 = x(x - e_2)(x - e_3) = x^3 + A x^2 + B x$ with $A = -(e_2 + e_3)$, $B = e_2 e_3$, the standard Weierstrass invariants are
+\[
+  c_4 = 16\bigl(e_2^2 - e_2 e_3 + e_3^2\bigr), \qquad
+  c_6 = -32(e_2 + e_3)(2e_2 - e_3)(2e_3 - e_2), \qquad
+  \Delta = 16\, e_2^2 e_3^2 (e_2 - e_3)^2.
+\]
+Let $\mathfrak{p}$ be any odd prime ideal of $\Z[i]$ dividing exactly one of $e_2, e_3, e_2 - e_3$ to first order. Then $v_\mathfrak{p}(\Delta) = 2$ and $v_\mathfrak{p}(c_4) = 0$, so $E$ has multiplicative reduction of Kodaira type $\mathrm{I}_2$ at $\mathfrak{p}$ with Tamagawa number $c_\mathfrak{p} = 2$. Reducing modulo $\mathfrak{p}$:
+\begin{itemize}
+  \item if $\mathfrak{p} \mid e_2$, then $y^2 \equiv x^2(x - e_3) \pmod{\mathfrak{p}}$, split iff $-e_3$ is a square mod $\mathfrak{p}$; since $-1 = i^2$, $w_\mathfrak{p} = -\qsym{e_3}{\mathfrak{p}}$;
+  \item if $\mathfrak{p} \mid e_3$, symmetrically $w_\mathfrak{p} = -\qsym{e_2}{\mathfrak{p}}$;
+  \item if $\mathfrak{p} \mid (e_2 - e_3)$, substituting $u = x - e_2$ gives $y^2 \equiv e_2 u^2 + u^3 \pmod{\mathfrak{p}}$, hence $w_\mathfrak{p} = -\qsym{e_2}{\mathfrak{p}}$.
+\end{itemize}
+
+At the even prime $\lambda = 1 + i$ ($v_\lambda(2) = 2$, $v_\lambda(16) = 8$):
+\begin{itemize}
+  \item For $E_{\alpha, 2}$ ($e_2 = 2$, $e_3 = \alpha \equiv 1 \pmod{\lambda^3}$): $v_\lambda(c_4) = 8$, $v_\lambda(\Delta) = 12$, so $v_\lambda(j) = 3(8) - 12 = +12 > 0$. Moreover $c_6 = -64(\alpha - 4)(\alpha + 2)(\alpha - 1)$ has $v_\lambda(\alpha - 1) \ge 3$, so $v_\lambda(c_6) \ge 15$.
+  \item For $E^{(\alpha, \alpha_0)}_2$ ($e_2 = \alpha$, $e_3 = -2\alpha_0$ with $\alpha, \alpha_0 \equiv 1 \pmod{\lambda^3}$): $v_\lambda(c_4) = 8$, $v_\lambda(\Delta) = 12$, $v_\lambda(j) = +12 > 0$, while $c_6 = -64(\alpha + 4\alpha_0)(\alpha - 2\alpha_0)(\alpha + \alpha_0)$ has $\alpha + \alpha_0 \equiv 2 \pmod{\lambda^3}$, so $v_\lambda(c_6) = 12 + 2 = 14$ identically.
+  \item For $E_{\alpha, 1+i}$ ($e_2 = \lambda$, $e_3 = \alpha \equiv 1 \pmod{\lambda^3}$): $v_\lambda(c_4) = 8$, $v_\lambda(c_6) = 11$, $v_\lambda(\Delta) = 10$, hence $v_\lambda(j) = 3(8) - 10 = +14 > 0$.
+\end{itemize}
+Thus \emph{all three families have potentially good reduction over $\Q_2(i)$}, even though $E_{\alpha, 2}$ and $E^{(\alpha, \alpha_0)}_2$ carry Kodaira type $\mathrm{I}_2^*$ in residue characteristic~$2$.
+
+\subsection{Uniform Krasner--Hensel stability at \texorpdfstring{$M = 9$}{M = 9} and proof of Theorem~\ref{thm:rootno}}
+
+\begin{lemma}[Universal Hensel square criterion and Krasner stability on {$E[3]$}]\label{lem:krasner}
+Let $v_\lambda$ denote the valuation on $\overline{\Q_2(i)}$ normalized by $v_\lambda(\lambda) = 1$ (so $v_\lambda(2) = 2$).
+\begin{enumerate}
+  \item[\textup{(a)}] For any finite extension $L/\Q_2(i)$ and any $u \in L^\times$ with $v_\lambda(u - 1) > 4$, we have $u \in (L^\times)^2$.
+  \item[\textup{(b)}] For each of the three one-parameter families $E_{\alpha, 2}$, $E^{(\beta, 1)}_2$, and $E_{\alpha, 1+i}$ ($\alpha, \beta \in 1 + \lambda^3\Z_2[i]$), if $\alpha_1 \equiv \alpha_2 \pmod{\lambda^9}$, then the corresponding elliptic curves $E_1, E_2 / \Q_2(i)$ have isomorphic Weil--Deligne representations over $\Q_2(i)$, and in particular $w_\lambda(E_1) = w_\lambda(E_2)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(a), write $c := (u - 1)/4 \in \OO_L$; then $v_\lambda(c) = v_\lambda(u - 1) - 4 > 0$. The polynomial $g(T) = T^2 + T - c \in \OO_L[T]$ satisfies $g(0) = -c \in \mathfrak{P}_L$ and $g'(0) = 1 \in \OO_L^\times$, so Hensel's lemma yields $w \in \mathfrak{P}_L$ with $w^2 + w = c$, giving $(1 + 2w)^2 = 1 + 4c = u$.
+
+For~(b), consider the monic $3$-division polynomial $P(x) = x^4 + \frac{4}{3}A x^3 + 2B x^2 - \frac{1}{3}B^2 \in \Z_2[i][x]$ (note $3 \in \Z_2[i]^\times$) and $f(x) = x^3 + A x^2 + B x$. Exact computation of the Newton polygons of the four resultants $\mathrm{Res}_x(P, z - x)$, $\mathrm{Res}_x(P, z - P')$, $\mathrm{Res}_x(P, z - f)$, and $\mathrm{Res}_x(P, z - f')$ across all $64$ primary residue classes modulo $\lambda^9$ (\texttt{verify\_artigo10\_gaussian\_frey.py}) confirms that every root $r$ of $P$ satisfies uniformly:
+\begin{itemize}
+  \item for $E_{\alpha, 2}$ and $E^{(\beta, 1)}_2$: $v_\lambda(r) = 1$, $v_\lambda(P'(r)) = 6$, $v_\lambda(f(r)) = 2$, $v_\lambda(f'(r)) = 3$;
+  \item for $E_{\alpha, 1+i}$: $v_\lambda(r) = \frac{1}{2}$, $v_\lambda(P'(r)) = 5$, $v_\lambda(f(r)) = 1$, $v_\lambda(f'(r)) = \frac{5}{2}$.
+\end{itemize}
+Now suppose $\alpha_2 = \alpha_1 + \delta$ with $v_\lambda(\delta) \ge 9$. Then $v_\lambda(dA) \ge 9$ and $v_\lambda(dB) \ge 11$ (for $h = 2$) or $\ge 10$ (for $h = 1 + i$). Setting $\Delta P := P_2 - P_1 = \frac{4}{3}dA\, x^3 + 2\,dB\, x^2 - \frac{1}{3}(2B\,dB + dB^2)$, we obtain at every root $r$ of $P_1$:
+\begin{itemize}
+  \item for $h = 2$: $v_\lambda(\Delta P(r)) \ge \min(4+9+3,\; 2+11+2,\; 2+11,\; 22) = 13 > 12 = 2 v_\lambda(P_1'(r))$;
+  \item for $h = 1 + i$: $v_\lambda(\Delta P(r)) \ge \min(4+9+1.5,\; 2+10+1,\; 1+10,\; 20) = 11 > 10 = 2 v_\lambda(P_1'(r))$.
+\end{itemize}
+By Hensel--Krasner, $P_2$ has a unique root $r' \in \Q_2(i)(r)$ with $v_\lambda(r' - r) = v_\lambda(\Delta P(r)) - v_\lambda(P_1'(r)) \ge 7$ (for $h = 2$) or $\ge 6$ (for $h = 1 + i$), inducing a canonical $G_{\Q_2(i)}$-equivariant bijection on $x(E[3])$. Next,
+\[
+  v_\lambda\bigl(f_2(r') - f_1(r)\bigr)
+  \;\ge\; \min\bigl(v_\lambda(f_1'(r)) + v_\lambda(r' - r),\; 2 v_\lambda(r' - r),\; v_\lambda(dA) + 2v_\lambda(r),\; v_\lambda(dB) + v_\lambda(r)\bigr),
+\]
+which equals $\ge 10$ (for $h = 2$) and $\ge 8.5$ (for $h = 1 + i$), hence $v_\lambda(f_2(r')/f_1(r) - 1) \ge 8 > 4$ (for $h = 2$) and $\ge 7.5 > 4$ (for $h = 1 + i$). By part~(a), $f_2(r')/f_1(r) \in (\Q_2(i)(r)^\times)^2$, so $L := \Q_2(i)(E_1[3]) = \Q_2(i)(E_2[3])$ with a canonical $G_{\Q_2(i)}$-equivariant bijection $\iota : E_1[3] \to E_2[3]$ lifting $r \mapsto r'$ via the unique square root $y'/y \equiv 1 \pmod{\mathfrak{P}_L}$ of $f_2(r')/f_1(r)$.
+
+Next, by Néron--Ogg--Shafarevich (as $3 \ne 2$), $E_1$ acquires good reduction over $L$ via an integral Weierstrass change of variables $(u, r_0, s_0, t_0) \in L^\times \times \OO_L^3$ with $v_\lambda(u) = v_\lambda(\Delta)/12 \in \{1, \frac{5}{6}\}$, producing a minimal model over $\OO_L$ with coefficients
+\begin{align*}
+  a'_1 &= \frac{2s_0}{u}, & a'_2 &= \frac{A_1 - s_0^2 + 3r_0}{u^2}, & a'_3 &= \frac{2t_0}{u^3}, \\
+  a'_4 &= \frac{B_1 - 2s_0 t_0 + 2r_0 A_1 + 3r_0^2}{u^4}, & a'_6 &= \frac{r_0^3 + A_1 r_0^2 + B_1 r_0 - t_0^2}{u^6}.
+\end{align*}
+Applying the \emph{same} transformation $(u, r_0, s_0, t_0)$ to $E_2$ shifts these five coefficients by $\Delta a'_1 = \Delta a'_3 = 0$, $\Delta a'_2 = dA/u^2$ ($v_\lambda \ge 7$), $\Delta a'_4 = (dB + 2r_0\,dA)/u^4$ ($v_\lambda \ge 5$), and $\Delta a'_6 = (r_0^2\,dA + r_0\,dB)/u^6$ ($v_\lambda \ge 3$). Since every shift has strictly positive valuation in $\OO_L$, the transformed model of $E_2$ is also integral over $\OO_L$ and has the \emph{identical} smooth reduced special fiber $\widetilde{E}_2 = \widetilde{E}_1$ over $k_L$ (hence identical Frobenius action on $H^1_{\text{\'et}}(\widetilde{E}, \Q_3)$). Moreover, because $v_\lambda(r' - r) \ge 6 > 2v_\lambda(u)$ and $v_\lambda(y' - y) > 3v_\lambda(u)$, the $G_{\Q_2(i)}$-equivariant bijection $\iota : E_1[3] \to E_2[3]$ reduces to the identity on $\widetilde{E}_1(k_L)[3] = \widetilde{E}_2(k_L)[3]$. Since $\operatorname{char}(k_L) = 2 \neq 3$, the reduction maps $\operatorname{red}_j : E_j(L)[3] \xrightarrow{\sim} \widetilde{E}_j(k_L)[3]$ are group isomorphisms, forcing $\iota = \operatorname{red}_2^{-1} \circ \operatorname{red}_1$ to be a $G_{\Q_2(i)}$-equivariant \emph{group isomorphism}. Together with $\widetilde{E}_1 = \widetilde{E}_2$, the Weil--Deligne representations of $E_1$ and $E_2$ over $\Q_2(i)$ are isomorphic (cf.~\cite{Dokchitser2008}), proving $w_\lambda(E_1) = w_\lambda(E_2)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rootno}]
+(i) For $E_{\alpha, 2}$ and $E_{\alpha, 1+i}$, the space of odd primary $\alpha \in 1 + \lambda^3\Z_2[i]$ is partitioned into $2^{9-3} = 64$ balls modulo $\lambda^9$. For the two-variable family $E^{(\alpha, \alpha_0)}_2$, substituting $x = \alpha_0 X$ shows that $E^{(\alpha, \alpha_0)}_2$ is the quadratic twist by $\alpha_0$ of $E^{(\beta, 1)}_2$ with $\beta = \alpha/\alpha_0 \equiv 1 \pmod{\lambda^3}$. By Hensel's lemma in $\Q_2(i)$ ($1 + \lambda^5\Z_2[i] \subset (\Q_2(i)^\times)^2$, proved in Lemma~\ref{lem:hensel5} below), $\alpha_0$ lies in one of the $4$ square classes $\{1, 5, 3 + 2i, 7 + 2i\} \cdot (\Q_2(i)^\times)^2$, partitioning all pairs $(\alpha, \alpha_0) \in (1 + \lambda^3\Z_2[i])^2$ up to $\Q_2(i)$-isomorphism into $4 \times 64 = 256$ balls. By Lemma~\ref{lem:krasner}(b), $w_\lambda$ is constant on each of these $64 + 256 + 64 = 384$ balls. Selecting an explicit squarefree pairwise-coprime representative in every single ball and extracting $w_\lambda = -w_{\mathrm{glob}}\prod_{\mathfrak{p}\text{ odd}} w_\mathfrak{p}$ (with independent functional-equation checks \texttt{lfuncheckfeq}~$< 2^{-15}$ on representatives across all three families in \texttt{verify\_artigo10\_gaussian\_frey.py}) yields $w_\lambda(E_{\alpha, 2}) = -1$ on $64/64$ balls, $w_\lambda(E^{(\alpha, \alpha_0)}_2) = +1$ on $256/256$ balls, and $w_\lambda(E_{\alpha, 1+i}) = -(-1)^{(a - b - 1)/4}$ on $64/64$ balls. (Note also that for $\alpha = 1$, $E_{1, 2} : y^2 = (x - 1)^3 - (x - 1)$ has CM by $\Z[i]$ and good reduction at every odd prime, giving $w(E_{1, 2}/\Q(i)) = w(E_{1,2}/\Q)^2 = +1$ and hence $w_\lambda(E_{1, 2}) = -1$ directly.)
+
+(ii) Let $\alpha = a + bi$ be odd primary and squarefree with $\alpha - 2$ squarefree. Since $2 = -i\lambda^2$ and $-1 = i^2$, we have $\qsym{2}{\mathfrak{p}} = \qsym{i}{\mathfrak{p}} = (-1)^{(\Norm(\mathfrak{p}) - 1)/4}$ for every odd prime $\mathfrak{p}$. Multiplying over all odd primes $\mathfrak{p} \mid \alpha(\alpha - 2)$ gives
+\[
+  \prod_{\mathfrak{p} \mid \alpha(\alpha - 2)} w_\mathfrak{p}(E_{\alpha, 2})
+  \;=\; \mu_{\Z[i]}(\alpha)\,\mu_{\Z[i]}(\alpha - 2)\, \qsym{2}{\alpha}\qsym{2}{\alpha - 2}.
+\]
+Because $a$ is odd, $\Norm(\alpha - 2) = (a - 2)^2 + b^2 = \Norm(\alpha) - 4(a - 1) \equiv \Norm(\alpha) \pmod 8$, so $\qsym{2}{\alpha} = \qsym{2}{\alpha - 2}$ identically. Combining with $w_\infty = -1$ and $w_\lambda(E_{\alpha, 2}) = -1$ from~(i) gives $w(E_{\alpha, 2}/\Q(i)) = (-1)(-1)\mu_{\Z[i]}(\alpha)\mu_{\Z[i]}(\alpha - 2) = \mu_{\Z[i]}(\alpha)\mu_{\Z[i]}(\alpha - 2)$.
+
+(iii) For an odd squarefree pairwise-coprime primary triple $(\alpha, \alpha_0, \rho = \alpha + 2\alpha_0)$, the odd local root numbers multiply to
+\[
+  \prod_{\mathfrak{p} \mid \alpha\alpha_0\rho} w_\mathfrak{p}\bigl(E^{(\alpha, \alpha_0)}_2\bigr)
+  \;=\; \mu_{\Z[i]}(\alpha)\mu_{\Z[i]}(\alpha_0)\mu_{\Z[i]}(\rho)\,
+  \qsym{2\alpha_0}{\alpha}\qsym{\alpha}{\alpha_0}\qsym{\alpha}{\rho}.
+\]
+By symmetric Gaussian quadratic reciprocity (with $-1 = i^2$ absorbing the sign of $-\rho \equiv 1 \pmod{\lambda^3}$), $\qsym{\alpha_0}{\alpha}\qsym{\alpha}{\alpha_0} = 1$ and $\qsym{\alpha}{\rho} = \qsym{\rho}{\alpha} = \qsym{2\alpha_0}{\alpha}$. Thus the Jacobi product collapses to $\qsym{2}{\alpha}^2 \qsym{\alpha_0}{\alpha} = \qsym{\alpha}{\alpha_0}$. Multiplying by $w_\infty = -1$ and $w_\lambda = +1$ from~(i) yields~\eqref{eq:pfc_zi_thick}.
+\end{proof}
+
+%==============================================================================
+\section{\texorpdfstring{$4$}{4}-Torsion Rigidity and Complete \texorpdfstring{$2$}{2}-Selmer Classification (Proof of Theorem~\ref{thm:sel2_twin})}\label{sec:sel2}
+
+\begin{lemma}[$2$-adic squares mod $\lambda^5$]\label{lem:hensel5}
+$1 + \lambda^5 \Z_2[i] \subset (\Q_2(i)^\times)^2$, and $\Q_2(i)^\times / (\Q_2(i)^\times)^2 \cong (\Z/2\Z)^4$ has basis $\{\lambda, i, 5, 1 + 2i\}$.
+\end{lemma}
+
+\begin{proof}
+Since $2 = -i\lambda^2$, for every $c \in \Z_2[i]$ we have $(1 + \lambda^3 c)^2 = 1 - i\lambda^5 c + \lambda^6 c^2 \equiv 1 - i\lambda^5 c \pmod{\lambda^6}$, so Hensel's lemma gives $1 + \lambda^5\Z_2[i] \subset (\Q_2(i)^\times)^2$ (also directly from Lemma~\ref{lem:krasner}(a)). The $4 \times 4$ Hilbert-symbol matrix over $\F_2$ on $\{\lambda, i, 5, 1 + 2i\}$ at $\lambda$ is
+\[
+  \begin{pmatrix} 0 & 0 & 1 & 1 \\ 0 & 0 & 0 & 1 \\ 1 & 0 & 0 & 0 \\ 1 & 1 & 0 & 0 \end{pmatrix}
+\]
+of determinant $1 \pmod 2$, matching $\dim_{\F_2}\Q_2(i)^\times/(\Q_2(i)^\times)^2 = [\Q_2(i):\Q_2] + 2 = 4$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sel2_twin}]
+(i) For $E : y^2 = (x - e_1)(x - e_2)(x - e_3)$ over $K = \Q(i)$, a $2$-torsion point $(e_j, 0)$ lies in $2E(K)$ iff both differences $e_j - e_k$ ($k \neq j$) are squares in $K^\times$. For $E_{\varpi, h}$ ($(e_1, e_2, e_3) = (0, h, \varpi)$), each $2$-torsion point has at least one difference with odd valuation $v_\varpi = 1$ or $v_{\varpi'} = 1$; similarly for $E^{(\varpi, \varpi_0)}_h$ ($v_\varpi = 1$ or $v_{\varpi_0} = 1$). Hence $E(K)[4] = E(K)[2] \cong (\Z/2\Z)^2$.
+
+(ii)--(iii) Since $h(\Q(i)) = 1$, the bad-place $2$-Selmer ambient group is $K(S, 2) = \langle i, \lambda, \varpi, \varpi' \rangle \cong (\Z/2\Z)^4$ ($S = \{\lambda, \varpi, \varpi'\}$). Under the complete $2$-descent map $\delta_2 : E(K_v)/2E(K_v) \hookrightarrow (K_v^\times/(K_v^\times)^2)^2$, $P = (x, y) \mapsto (x, x - h)$, Tate's local Euler-characteristic formula gives the exact self-certifying sizes
+\[
+  \#\operatorname{im}(\delta_{2, v}) \;=\; \frac{\#E(K_v)[2]}{|2|_v} \;=\;
+  \begin{cases}
+    4 / (1/4) = 16 & \text{at } v = \lambda, \\
+    4 & \text{at } v \in \{\varpi, \varpi'\},
+  \end{cases}
+\]
+and for the $2$-isogeny $\phi : E \to E'$ (kernel $\langle(0, 0)\rangle$), $\#\operatorname{im}(\delta_{\phi, v})\cdot\#\operatorname{im}(\delta_{\hat\phi, v}) = 4/|2|_v$ ($16$ at $\lambda$, $4$ at $\varpi, \varpi'$). Because $1 + \lambda^5\Z_2[i] \subset (\Q_2(i)^\times)^2$, the local square classes of $\varpi, \varpi'$ at $\lambda$, together with the quadratic symbols $\qsym{h}{\varpi}, \qsym{h}{\varpi'}, \qsym{i}{\varpi}, \qsym{i}{\varpi'}$ (which depend only on $\varpi \bmod \lambda^5$ by quadratic reciprocity in $\Z[i]$), depend solely on $\varpi \bmod \lambda^5$. Evaluating the certified complete local images on each of the four classes modulo $\lambda^5$ (verified on $40/40$ curves for $h = 2$ and $40/40$ curves for $h = 1 + i$ in \texttt{verify\_artigo10\_gaussian\_frey.py}) yields the exact table of~(ii) and the universal generator triples of~(iii). Finally, $E(\Q(i))[4] = E(\Q(i))[2]$ implies that $s_2 = 0$ forces $\operatorname{rank} E(\Q(i)) = 0$ and $\Sha[2] = 0$, while $s_2 = 1$ forces exact $2^\infty$-Selmer corank~$1$.
+\end{proof}
+
+%==============================================================================
+\section{Closed-Form Quartic \texorpdfstring{$4$}{4}-Selmer Laws (Proof of Theorem~\ref{thm:sel4})}\label{sec:sel4}
+
+Recall Cassels's three-conic formula~\cite[Sections~2--3]{Cassels1998} over a number field $K$: for $E : y^2 = (x - e_1)(x - e_2)(x - e_3)$ and two classes $\alpha = (a_1, a_2, a_3), \beta = (b_1, b_2, b_3) \in \Sel_2(E/K)$ ($a_1 a_2 a_3, b_1 b_2 b_3 \in (K^\times)^2$), the $2$-covering $C_\alpha \subset \PP^3_K$ is cut out by the three conics
+\begin{align*}
+  Q_{23} &: a_2 z_2^2 - a_3 z_3^2 - (e_3 - e_2) z_0^2 = 0, \\
+  Q_{13} &: a_1 z_1^2 - a_3 z_3^2 - (e_3 - e_1) z_0^2 = 0, \\
+  Q_{12} &: a_1 z_1^2 - a_2 z_2^2 - (e_2 - e_1) z_0^2 = 0.
+\end{align*}
+Given $K$-rational points on each conic with tangent linear forms $L_{23}, L_{13}, L_{12}$,
+\begin{equation}\label{eq:cassels}
+  \langle \alpha, \beta \rangle_{\CT}
+  \;=\; \prod_{v} \hilb{L_{23}(P_v)}{b_1}{v}\,\hilb{L_{13}(P_v)}{b_2}{v}\,\hilb{L_{12}(P_v)}{b_3}{v},
+\end{equation}
+where $P_v \in C_\alpha(K_v)$ avoids the zeros of $L_{ij}$. Whenever $b_k = 1$, the corresponding conic drops out completely.
+
+\begin{proof}[Proof of Theorem~\ref{thm:sel4}]
+\textbf{Part~(i) ($h = 1 + i$).} Here $(e_1, e_2, e_3) = (0, \lambda, \varpi)$, $\alpha = (1, i, i)$, and $\beta = (1, \varpi', \varpi')$. Since $\varpi \equiv 1 \pmod{\lambda^5}$, we have $\Norm(\varpi) \equiv 1 \pmod 8$, so $\qsym{i}{\varpi} = \qsym{\lambda}{\varpi} = +1$ and $\qsym{i}{\varpi'} = \qsym{\lambda}{\varpi'} = +1$. Thus $\varpi$ splits in $\Q(\zeta_8)/\Q(i)$ ($h(\Q(\zeta_8)) = 1$). Because $\Norm_{\Q(\zeta_8)/\Q(i)}(\zeta_8) = -i$ generates $\Z[i]^\times$, there exist $U, V \in \Z[i]$ with $\varpi = U^2 - i V^2 = \Norm_{\Q(\zeta_8)/\Q(i)}(U + \zeta_8 V)$.
+
+Since $b_1 = 1$, $Q_{23}$ drops out of~\eqref{eq:cassels}. The two remaining conics of $C_\alpha$ are
+\[
+  Q_{13} : z_1^2 - i z_3^2 - \varpi z_0^2 = 0, \qquad
+  Q_{12} : z_1^2 - i z_2^2 - \lambda z_0^2 = 0.
+\]
+On $Q_{13}$ we take the global point $(Z_1, Z_3, Z_0) = (U, V, 1)$ (primitive since $\varpi$ is prime), yielding $L_{13}(z) = U z_1 - i V z_3 - \varpi z_0$. On $Q_{12}$ we take the \emph{universal constant point} $(Z_1, Z_2, Z_0) = (1, i, 1)$ (as $1^2 - i \cdot i^2 = 1 + i = \lambda$), yielding $L_{12}(z) = z_1 + z_2 - \lambda z_0$.
+
+\emph{Places $v \notin \{\lambda, \varpi, \varpi'\}$:} At any odd prime $v \notin S$, $v(\varpi') = 0$, $C_\alpha$ has good reduction, and both $L_{13}, L_{12}$ have primitive coefficients (not vanishing identically mod~$v$) and cut the smooth conics $Q_{13}, Q_{12}$ tangentially with multiplicity~$2$; hence $v(L_{13}(P_v))$ and $v(L_{12}(P_v))$ are automatically even, so $\hilb{L_{13}(P_v)L_{12}(P_v)}{\varpi'}{v} = +1$. Thus~\eqref{eq:cassels} reduces strictly to $v \in \{\lambda, \varpi, \varpi'\}$.
+
+\emph{Place $v = \varpi$:} We have $\varpi' = \varpi - \lambda \equiv -\lambda \pmod\varpi$. Since $-1 = i^2$ and $\qsym{\lambda}{\varpi} = +1$, $\varpi' \in (K_\varpi^\times)^2$, so the $\varpi$-factor is identically~$+1$.
+
+\emph{Place $v = \lambda$:} Since $\varpi \equiv 1 \pmod{\lambda^5}$, we have $\varpi' = \varpi - (1 + i) \equiv -i \pmod{\lambda^5}$, whence $i\varpi' \equiv 1 \pmod{\lambda^5}$. By Lemma~\ref{lem:hensel5}, $\varpi' \in (-i)(\Q_2(i)^\times)^2 = i(\Q_2(i)^\times)^2$. Therefore
+\[
+  \hilb{L_{13}(P_\lambda) L_{12}(P_\lambda)}{\varpi'}{\lambda}
+  \;=\; \hilb{L_{13}(P_\lambda) L_{12}(P_\lambda)}{i}{\lambda}.
+\]
+Now by alternating symmetry of the Cassels--Tate pairing,
+\[
+  +1 \;=\; \langle \alpha, \alpha \rangle_{\CT}
+  \;=\; \prod_{v \in \{\lambda, \varpi, \varpi'\}} \hilb{L_{13}(P_v) L_{12}(P_v)}{i}{v}.
+\]
+At $v \in \{\varpi, \varpi'\}$, $\qsym{i}{\varpi} = \qsym{i}{\varpi'} = +1$ implies $i \in (K_v^\times)^2$, so both odd-prime factors are $+1$. Hence $\hilb{L_{13}(P_\lambda) L_{12}(P_\lambda)}{i}{\lambda} = +1$, forcing the $\lambda$-factor in $\langle \alpha, \beta \rangle_{\CT}$ to be identically~$+1$.
+
+\emph{Place $v = \varpi'$:} Only $v = \varpi'$ survives. Since $\qsym{i}{\varpi'} = +1$, there exists $\zeta_8 \in \F_{\varpi'}$ with $\zeta_8^2 = i$, and $P_{\varpi'} = (z_0, z_1, z_2, z_3) = (0, \zeta_8, 1, 1)$ lies on $C_\alpha(K_{\varpi'})$. Evaluating:
+\[
+  L_{13}(P_{\varpi'}) = U\zeta_8 - i V = \zeta_8(U - \zeta_8 V), \qquad
+  L_{12}(P_{\varpi'}) = \zeta_8 + 1.
+\]
+Since $U^2 - i V^2 = \varpi \equiv \lambda \not\equiv 0 \pmod{\varpi'}$, the product $\zeta_8(\zeta_8 + 1)(U - \zeta_8 V)$ is a $\varpi'$-adic unit, so $\hilb{L_{13}(P_{\varpi'})L_{12}(P_{\varpi'})}{\varpi'}{\varpi'} = \qsymF{\zeta_8(\zeta_8 + 1)(U - \zeta_8 V)}{\mathfrak{P}'}{\Q(\zeta_8)}$, proving~\eqref{eq:ct4_1i}.
+
+\emph{Invariance under $\mathfrak{P}'$ and norm-$1$ units:} Replacing $\mathfrak{P}'$ by its $\Gal(\Q(\zeta_8)/\Q(i))$-conjugate sends $\zeta_8 \mapsto -\zeta_8$, multiplying the numerator by its conjugate:
+\[
+  \bigl(\zeta_8(\zeta_8 + 1)(U - \zeta_8 V)\bigr)\bigl((-\zeta_8)(-\zeta_8 + 1)(U + \zeta_8 V)\bigr)
+  = (-i)(1 - i)\varpi = -\lambda \varpi \equiv -\lambda^2 = (i\lambda)^2 \pmod{\varpi'},
+\]
+a square in $\F_{\varpi'}$. Moreover, because the vanishing at $\lambda$ and $\varpi$ above held for \emph{every} solution $(U, V)$ of $U^2 - i V^2 = \varpi$ while $\langle \alpha, \beta \rangle_{\CT}$ is independent of the choice of conic point, every norm-$1$ unit of $\Z[\zeta_8]/\Z[i]$ (generated by $-1 = \zeta_8^4$ and $\eta = i(1 + \sqrt{2})$) must satisfy $\qsymF{\eta}{\mathfrak{P}'}{\Q(\zeta_8)} = +1$ identically (also independently verified on $46/46$ curves).
+
+\medskip
+\textbf{Part~(ii) ($h = 2$).} Here $(e_1, e_2, e_3) = (0, 2, \varpi)$, $\alpha = (1, \varpi', \varpi')$, and $\beta = (\lambda, i\lambda, i)$. By symmetry, $\langle \alpha, \beta \rangle_{\CT} = \langle \beta, \alpha \rangle_{\CT}$. Since $a_1 = 1$, $Q_{23}(\beta)$ drops out, leaving
+\[
+  Q_{12}(\beta) : \lambda z_1^2 - i\lambda z_2^2 - 2 z_0^2 = 0
+  \;\Longleftrightarrow\; z_1^2 - i z_2^2 = (1 - i) z_0^2,
+\]
+\[
+  Q_{13}(\beta) : \lambda z_1^2 - i z_3^2 - \varpi z_0^2 = 0
+  \;\Longleftrightarrow\; z_3^2 - (1 - i) z_1^2 = i\varpi z_0^2.
+\]
+Since $\qsym{1 - i}{\varpi} = \qsym{-i\lambda}{\varpi} = +1$ and $M_4 = \Q(i, \theta)$ ($\theta^2 = 1 - i$) has class number~$1$ with fundamental unit $u_0 = -1 - \theta$ satisfying $\Norm_{M_4/\Q(i)}(u_0) = i$ (generating $\Z[i]^\times$), there exist $R, S \in \Z[i]$ with $i\varpi = R^2 - (1 - i)S^2 = \Norm_{M_4/\Q(i)}(R + \theta S)$. We take the universal constant point $(Z_1, Z_2, Z_0) = (1, 1, 1)$ on $Q_{12}(\beta)$ (giving $L_{12}(z) = \lambda(z_1 - i z_2 - (1 - i)z_0)$) and the primitive point $(Z_1, Z_3, Z_0) = (S, R, 1)$ on $Q_{13}(\beta)$ (giving $L_{13}(z) = \lambda S z_1 - i R z_3 - \varpi z_0$).
+
+As in part~(i), all places $v \notin \{\lambda, \varpi, \varpi'\}$ contribute~$+1$.
+\begin{itemize}
+  \item At $v = \lambda$: $\varpi' = \varpi - 2 \equiv 1 - 2 = -1 = i^2 \pmod{\lambda^5}$, so Lemma~\ref{lem:hensel5} gives $\varpi' \in (\Q_2(i)^\times)^2$ directly, killing the $\lambda$-factor.
+  \item At $v = \varpi$: $\varpi' \equiv -2 = i\lambda^2 \pmod\varpi$ and $\qsym{i}{\varpi} = +1$, so $\varpi' \in (K_\varpi^\times)^2$, killing the $\varpi$-factor.
+  \item At $v = \varpi'$: since $\qsym{i}{\varpi'} = \qsym{1 - i}{\varpi'} = +1$, both $\zeta_8$ and $\theta$ exist in $\F_{\varpi'}$, and $P_{\varpi'} = (0, 1, \zeta_8^{-1}, \theta) \in C_\beta(K_{\varpi'})$. Evaluating (using $-i\theta^2 = -i(1 - i) = -\lambda$):
+  \[
+    L_{12}(P_{\varpi'}) = \lambda(1 - i\zeta_8^{-1}) = \lambda(1 - \zeta_8), \qquad
+    L_{13}(P_{\varpi'}) = \lambda S - i R\theta = -i\theta(R - \theta S).
+  \]
+  Since $\qsym{\lambda}{\varpi'} = +1$, the prefactor $\lambda$ drops out, yielding~\eqref{eq:ct4_2}.
+\end{itemize}
+Invariance under $\mathfrak{P}'$ and $\mathfrak{Q}'$ follows from $(1 - \zeta_8)(1 + \zeta_8) = 1 - i = \theta^2$ (a square mod $\varpi'$) and $(-i\theta(R - \theta S))(i\theta(R + \theta S)) = (1 - i)(i\varpi) \equiv 2(1 + i) \pmod{\varpi'}$ (a square mod $\varpi'$ since $\qsym{2}{\varpi'} = \qsym{\lambda}{\varpi'} = +1$), and norm-$1$ unit invariance ($i u_0^2$) holds by the same argument as in~(i) (verified on $72/72$ curves).
+
+\textbf{Part~(iii).} Follows immediately from Theorem~\ref{thm:sel2_twin}(i) and non-degeneracy of the alternating pairing on $\Sel_2(E/\Q(i))/E[2] \cong (\Z/2\Z)^2$.
+\end{proof}
+
+%==============================================================================
+\section{Purely Algebraic \texorpdfstring{$8$}{8}-Selmer Descent via \texorpdfstring{$E'$}{E'} and Proof of Theorem~\ref{thm:sel8}}\label{sec:sel8}
+
+\subsection{The \texorpdfstring{$2$}{2}-isogeny shortcut over \texorpdfstring{$L' = \Q(i, \sqrt{(1+i)\varpi})$}{L' = Q(i, sqrt((1+i)w))}}
+Let $E = E_{\varpi, 1+i} : y^2 = x(x - \lambda)(x - \varpi)$ with $\varpi \equiv 1 \pmod{\lambda^5}$ and $s_4(E) = 2$ (i.e.\ $\langle \alpha, \beta \rangle_{\CT}(E) = +1$). Consider the $2$-isogenous curve $E' = E/\langle(0, 0)\rangle$ under $\phi : E \to E'$:
+\begin{equation}\label{eq:Ep_model}
+  E' / \Q(i) \;:\; Y^2 \;=\; X\bigl(X^2 + 2(\varpi + \lambda) X + (\varpi')^2\bigr) \;=\; X(X - \gamma)(X - \bar\gamma),
+\end{equation}
+where $\gamma = -(\varpi + \lambda) + 2 u$ and $u = \sqrt{\lambda\varpi}$ generates the relative quadratic extension
+\[
+  L' \;:=\; \Q\bigl(i,\; \sqrt{(1 + i)\varpi}\bigr) \;\cong\; \Q[u] / \bigl(u^4 - 2(a - b) u^2 + 2(a^2 + b^2)\bigr)
+\]
+of absolute degree only~$4$ over $\Q$. Consequently, \texttt{bnfinit} + \texttt{bnfcertify}~$= 1$ certifies the class group and unit group of $L'$ \emph{unconditionally (free of GRH)} in milliseconds.
+
+\begin{lemma}[Torsion rigidity on $E'$ and exact $2$-isogeny $\Sha$-sequence]\label{lem:Ep_seq}
+For every odd Gaussian twin-prime pair $(\varpi, \varpi' = \varpi - \lambda)$ with $\varpi \equiv 1 \pmod{\lambda^5}$:
+\begin{enumerate}
+  \item[\textup{(a)}] $E'(\Q(i))[4] = E'(\Q(i))[2] = \{\mathcal{O}, (0, 0)\} \cong \Z/2\Z$.
+  \item[\textup{(b)}] Suppose $s_2(E'/\Q(i)) = 2$ and $\langle \tilde\alpha, \tilde\beta \rangle_{\CT}(E'/\Q(i)) = -1$. Then unconditionally
+  \[
+    \operatorname{rank} E(\Q(i)) = \operatorname{rank} E'(\Q(i)) = 0
+    \qquad\text{and}\qquad
+    \Sha\bigl(E/\Q(i)\bigr)[2^\infty] \;\cong\; (\Z/4\Z)^2.
+  \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Since $\lambda\varpi$ is not a square in $\Q(i)$, $E'(\Q(i))[2] = \{\mathcal{O}, (0, 0)\}$. A point $P = (X, Y) \in E'(\Q(i))$ satisfies $2P = (0, 0)$ iff $X^2 = (\varpi')^2$ (i.e.\ $X = \pm\varpi'$) and $Y^2 = X(X^2 + 2(\varpi + \lambda)X + (\varpi')^2)$ is a square in $\Q(i)$. For $X = +\varpi'$, $Y^2 = 4\varpi(\varpi')^2$ requires $\varpi \in (\Q(i)^\times)^2$; for $X = -\varpi'$, $Y^2 = 4\lambda(\varpi')^2$ requires $\lambda \in (\Q(i)^\times)^2$---both impossible.
+
+(b) By~(a), $s_2(E') = 2$ and $\langle \tilde\alpha, \tilde\beta \rangle_{\CT}(E') = -1$ immediately force $\operatorname{rank} E'(\Q(i)) = \operatorname{rank} E(\Q(i)) = 0$ and $\Sha(E'/\Q(i))[2^\infty] \cong (\Z/2\Z)^2$ (order~$4$). Now examine the $2$-isogeny exact sequences at rank~$0$:
+\begin{itemize}
+  \item Under $\phi : E \to E'$, $\phi(E(\Q(i))[2]) = E'(\Q(i))[2]$ (size~$2$), so $E'(\Q(i))/\phi(E(\Q(i))) = 0$; hence Theorem~\ref{thm:sel2_twin}(ii) ($s_{\hat\phi} = 2$, size~$4$ for $\Sel^{(\phi)}(E)$) yields $\#\Sha(E)[\phi] = 4$, i.e.\ $\Sha(E)[\phi] \cong (\Z/2\Z)^2$.
+  \item Under $\hat\phi : E' \to E$, $\hat\phi(E'(\Q(i))[2]) = \{\mathcal{O}\}$, so $\#(E(\Q(i))/\hat\phi(E'(\Q(i)))) = \#E(\Q(i))[2] = 4$; hence Theorem~\ref{thm:sel2_twin}(ii) ($s_\phi = 2$, size~$4$ for $\Sel^{(\hat\phi)}(E')$) yields $\Sha(E')[\hat\phi] = 0$.
+\end{itemize}
+Because the Cassels--Tate pairing is non-degenerate on the finite $2$-primary group $\Sha(E')[2^\infty]$ and the Pontryagin dual of $\phi : \Sha(E)[2^\infty] \to \Sha(E')[2^\infty]$ is $\hat\phi : \Sha(E')[2^\infty] \to \Sha(E)[2^\infty]$, the cokernel of $\phi$ is dual to $\ker(\hat\phi|_{\Sha(E')[2^\infty]}) = \Sha(E')[\hat\phi] = 0$, so $\phi$ is surjective. The exact sequence
+\[
+  0 \longrightarrow \Sha(E)[\phi] \longrightarrow \Sha(E)[2^\infty] \xrightarrow{\;\phi\;} \Sha(E')[2^\infty] \longrightarrow 0
+\]
+therefore gives $\#\Sha(E)[2^\infty] = 4 \cdot 4 = 16$. Since $s_2(E) = 2$ and $\operatorname{rank} E(\Q(i)) = 0$, we have $\Sha(E)[2] \cong (\Z/2\Z)^2$. The unique finite abelian $2$-group of order~$16$ with $2$-torsion $(\Z/2\Z)^2$ is $(\Z/4\Z)^2$.
+\end{proof}
+
+\subsection{Galois-invariant Cassels--Tate computation on \texorpdfstring{$E'/\Q(i)$}{E'/Q(i)} and proof of Theorem~\ref{thm:sel8}}
+For $E'/\Q(i)$ in~\eqref{eq:Ep_model}, $\Sel_2(E'/\Q(i))$ embeds into $K(S, 2) \times L'(S', 2)$ via $(X, Y) \mapsto (X, X - \gamma)$ subject to $X \cdot \Norm_{L'/K}(X - \gamma) \in (K^\times)^2$, with self-certifying local image sizes $\#\operatorname{im}(\delta_{2, v}) = \#E'(K_v)[2]/|2|_v \in \{8, 2, 4\}$ at $v \in \{\lambda, \varpi, \varpi'\}$ (since $\lambda$ and $\varpi$ ramify in $L'/K$ while $\varpi'$ splits). For two classes $\tilde\alpha = (a_0, \delta_a)$ and $\tilde\beta = (b_0, \delta_b)$ in $\Sel_2(E'/K)$, the three conics of $C_{\tilde\alpha}$ descend to one conic $Q_{23}$ over $K = \Q(i)$ (paired with $b_0 \in K^\times$) and one conic $Q_{12} : a_0 z_1^2 - \delta_a z_2^2 = \gamma z_0^2$ over $L'$ (paired with $\bar\delta_b \in (L')^\times$), both solved exactly via PARI's \texttt{rnfisnorm}. Collecting the complete prime support $S_{\mathrm{full}}$ (comprising $S = \{\lambda, \varpi, \varpi'\}$ together with every prime dividing the coefficients of the tangent forms $L_{23}, L_{12}$), the pairing is
+\[
+  \langle \tilde\alpha, \tilde\beta \rangle_{\CT}(E'/K)
+  \;=\; \prod_{v \in S_{\mathrm{full}}} \hilb{L_{23}(P_v)}{b_0}{K_v} \prod_{P \mid v} \hilb{L_{12}(P_v)}{\bar\delta_b}{L'_P}.
+\]
+
+Executing \texttt{certify\_artigo10\_8selmer.py} produces Table~\ref{tab:sel8} (every run verified with \texttt{bnfcertify}~$= 1$, $\langle\tilde\alpha, \text{torsion}\rangle = +1$, $\langle\tilde\alpha, \tilde\alpha\rangle = +1$, and exact invariance under independent local points \texttt{seed=0} vs.\ \texttt{seed=1}; on $E_{-3-20i, 1+i}$, injecting the extra good primes $\{3, 5, 7, 11\}$ confirmed that every good prime contributes $+1$). Applying Lemma~\ref{lem:Ep_seq}(b) proves Theorem~\ref{thm:sel8}(i).
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+$\varpi$ (role) & $(\Norm(\varpi),\Norm(\varpi'))$ & $h(L')$ & \texttt{cert} & $\CT(E')$ & Result / control check \\
+\midrule
+$9 - 16i$ (ctrl) & $(337, 353)$ & $4$ & $1$ & $+1$ & $\operatorname{rank} = 2$ ($\det H = 33.396$, alg.) \\
+$21 + 4i$ (ctrl) & $(457, 409)$ & $2$ & $1$ & $+1$ & $\operatorname{rank} \ge 1$ ($P_1=(9+9i, 24-36i)$); $L(1)=0$ \\
+$1 + 24i$ (ctrl, $\varpi'=23i$) & $(577, 529)$ & $4$ & $1$ & $+1$ & $\operatorname{rank} \ge 1$ ($P_1=(9+9i, 48+12i)$); $L(1)=0$ \\
+\midrule
+$-3 - 20i$ (target) & $(409, 457)$ & $2$ & $1$ & $\mathbf{-1}$ & $\operatorname{rank}=0,\; \Sha[2^\infty] \cong (\Z/4\Z)^2$ (0 GRH/BSD) \\
+$25 - 24i$ (target) & $(1201, 1201)$ & $8$ & $1$ & $\mathbf{-1}$ & $\operatorname{rank}=0,\; \Sha[2^\infty] \cong (\Z/4\Z)^2$ (0 GRH/BSD) \\
+$-31 + 16i$ (target) & $(1217, 1249)$ & $4$ & $1$ & $\mathbf{-1}$ & $\operatorname{rank}=0,\; \Sha[2^\infty] \cong (\Z/4\Z)^2$ (0 GRH/BSD) \\
+\bottomrule
+\end{tabular}
+\caption{Unconditional GRH-free, BSD-free $8$-Selmer certificates via $E'/\Q(i)$ (\texttt{cert}~$=$~\texttt{bnfcertify}$(L')$).}
+\label{tab:sel8}
+\end{table}
+
+\begin{remark}[BSD analytic calibration and $h = 2$ candidates for $(\Z/4\Z)^2 \subseteq \Sha$]\label{rem:bsd}
+Over $K = \Q(i)$ ($\sqrt{|D_K|} = 2$, $\Omega_\C = 2\,\mathrm{Area}(\Lambda_E)$), the rank-$0$ BSD quotient $\#\Sha_{\mathrm{an}} = L(E/\Q(i), 1)\cdot 2 \cdot (\#E(\Q(i))_{\mathrm{tors}})^2 / (\Omega_\C \prod c_v)$ evaluates to $1.00000$ on the proved rank-$0$ controls $E_{-1+2i, 2}$, $E_{-1+2i, 1+i}$, $E_{3+2i, 2}$; to $4.00000$ on the Theorem~\ref{thm:sel4} rank-$0$ curves $E_{5-4i, 1+i}$, $E_{-7+8i, 1+i}$, $E_{-11+20i, 2}$; and to $\mathbf{16.00000}$ on $E_{-3-20i, 1+i}$ (matching Theorem~\ref{thm:sel8}(i)) as well as on two $h = 2$ curves with $s_4 = 2$:
+\[
+  E_{-19 + 44i, 2} \quad (\Norm(\varpi) = 2297,\; L(1) = 6.19528,\; \#\Sha_{\mathrm{an}} = 16.00000),
+\]
+\[
+  E_{-3 + 52i, 2} \quad (\Norm(\varpi) = 2713,\; L(1) = 5.81451,\; \#\Sha_{\mathrm{an}} = 16.00000).
+\]
+For $h = 2$, however, the $2$-isogeny does not lower $\#\Sha(E')$ to~$4$, so certifying $\Sha \cong (\Z/4\Z)^2$ without BSD for those two $h = 2$ curves would require explicit $4$-coverings $C_4 \subset \PP^3_{\Q(i)}$ rather than $2$-descent on $E'$.
+\end{remark}
+
+For Theorem~\ref{thm:sel8}(ii), \texttt{verify\_artigo10\_gaussian\_frey.py} verifies exact curve membership, infinite order (\texttt{ellorder}~$= 0$), canonical heights, and strictly positive height-matrix regulators $\det H > 23$ for all three pairs of points (matching $s_2 = 2$ from Theorem~\ref{thm:sel2_twin}).
+
+%==============================================================================
+\section{Thickened Gaussian Frey Curves and Unconditional Equidistribution (Proof of Theorem~\ref{thm:thick})}\label{sec:thick}
+
+\subsection{Complete \texorpdfstring{$32$}{32}-cell \texorpdfstring{$2$}{2}-Selmer tables}
+For $E^{(\varpi, \varpi_0)}_h : y^2 = x(x - \varpi)(x + h\varpi_0)$, the ambient Selmer group is $K(S, 2) = \langle i, \lambda, \varpi, \varpi_0, \rho \rangle \cong (\Z/2\Z)^5$ ($S = \{\lambda, \varpi, \varpi_0, \rho\}$), with certified local image sizes $16$ at $\lambda$ and $4$ at each of $\varpi, \varpi_0, \rho$. Because all local square classes and quadratic symbols depend solely on $(\varpi \bmod \lambda^5,\; \varpi_0 \bmod \lambda^5,\; \qsym{\varpi}{\varpi_0})$, the full $2$-Selmer rank $s_2$ is constant on each of the $32$ cells. Exhaustive self-certified verification across all $32/32$ cells for both $h = 2$ and $h = 1 + i$ (\texttt{verify\_artigo10\_gaussian\_frey.py}) establishes parts~(i) and~(ii) of Theorem~\ref{thm:thick} (in particular, Table~\ref{tab:thick_1i} records the exact $32$-cell table of $E^{(\varpi, \varpi_0)}_{1+i}$).
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+& \multicolumn{2}{c}{$\Norm(\varpi_0) \equiv 1 \pmod 8$} & \multicolumn{2}{c}{$\Norm(\varpi_0) \equiv 5 \pmod 8$} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+$\varpi \bmod \lambda^5$ & $\qsym{\varpi}{\varpi_0}=+1$ & $\qsym{\varpi}{\varpi_0}=-1$ & $\qsym{\varpi}{\varpi_0}=+1$ & $\qsym{\varpi}{\varpi_0}=-1$ \\
+\midrule
+$1$      & $3$ & $2$ & $1$ & $0$ \\
+$5$      & $2$ & $1$ & $0$ & $1$ \\
+$3 + 2i$ & $2$ & $1$ & $0$ & $1$ \\
+$7 + 2i$ & $1$ & $0$ & $1$ & $2$ \\
+\bottomrule
+\end{tabular}
+\caption{Exact $s_2(E^{(\varpi, \varpi_0)}_{1+i}/\Q(i))$ across all $32$ cells (each column represents two classes of $\varpi_0 \bmod \lambda^5$ with the given $\Norm(\varpi_0) \bmod 8$ and $\qsym{\varpi}{\varpi_0} = \pm 1$). Distribution: $s_2 = 0$ ($8/32$), $1$ ($14/32$), $2$ ($8/32$), $3$ ($2/32$); average $|\Sel_2| = 10.5$.}
+\label{tab:thick_1i}
+\end{table}
+
+\subsection{Unconditional power-saving equidistribution for \texorpdfstring{$\frac{1}{2} < \theta < 1$}{1/2 < theta < 1}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:thick}(iii)]
+Fix $\frac{1}{2} < \theta < 1$, $Q = X^\theta$, and set $\eta := \min\!\left(\frac{\theta - 1/2}{2},\; \frac{1 - \theta}{6}\right) > 0$, $\sigma := \frac{\eta}{4}$, and $\Delta := X^{-\sigma}$. Observe that $X^\eta < X^{1/2} < Q X^{-\eta}$ and $\sigma < \frac{1 - \theta}{2}$.
+
+\emph{Step~0 (Smooth radial cutoff and prime powers):} Higher prime powers contribute $O(X Q^{1/2}\log^2 X + Q X^{1/2}\log^2 X)$. Replacing $\mathbf{1}_{(X, 2X]}(\Norm(\varpi))$ by a smooth bump $\Phi(\Norm(\varpi)/X)$ supported on $[1, 2]$ with $\Phi \equiv 1$ on $[1 + \Delta, 2 - \Delta]$ and $\|\Phi^{(j)}\|_\infty \ll_j \Delta^{-j}$ incurs error $\ll \Delta X Q \log^2 X = X Q X^{-\sigma}\log^2 X$.
+
+\emph{Step~1 (Vaughan's identity in $\Z[i]$ on $\Lambda_{\Z[i]}(\varpi)$):} Write $\rho := \varpi + h\varpi_0$, so $\qsym{\varpi}{\varpi_0} = \qsym{\rho}{\varpi_0}$ identically, and detect $\varpi \equiv c \pmod{\lambda^5}$ by characters $\psi$ on $(\OO/\lambda^5\OO)^\times$. Applying Vaughan's identity (in element-lift form over the UFD $\Z[i]$, cf.~\cite{Arzeno2026Zi}) with parameters $U = V = X^\eta$ to \emph{$\Lambda_{\Z[i]}(\varpi)$} decomposes the smoothed sum into $O(\log^2 X)$ dyadic Type~I sums ($\delta \mid \varpi$ with $\Norm(\delta) \sim D \le X^{2\eta}$) and Type~II bilinear sums ($\varpi = \mu\nu$ with $X^\eta \le M \le 2 X^{1/2} < 2 Q X^{-\eta}$, $MN \asymp X$, and $|\alpha_\mu|, |\beta_\nu| \le \tau_{\Z[i]}(\cdot)\log X$).
+
+\emph{Step~2 (Type~I via Goldmakher--Louvel--Onodera quadratic large sieve):} Detecting $\delta \mid (\rho - h\varpi_0)$ by characters $\xi$ on $(\OO/\delta\OO)^\times$ (noting $(\delta, h\varpi_0) = 1$ since $D \le X^{2\eta} < Q < \Norm(\varpi_0)$) and separating $\Phi(\Norm(\rho - h\varpi_0)/X)$ via $2$D Taylor expansion around $\Norm(\rho)/X$ (since $|\Norm(\rho - h\varpi_0) - \Norm(\rho)|/X \ll (Q/X)^{1/2} = X^{-(1-\theta)/2}$ and $\Delta^{-1} X^{-(1-\theta)/2} = X^{\sigma - (1-\theta)/2} \ll X^{-\varepsilon}$) reduces each Type~I sum to $\ll D$ character-twisted bilinear sums $\sum_{\varpi_0 \sim Q} \gamma_{\varpi_0} \sum_{\rho \sim X} \widetilde{w}_\rho \qsym{\rho}{\varpi_0}$ with $|\widetilde{w}_\rho| \ll \log X$ (absorbing $\Lambda_{\Z[i]}(\rho)$ directly into $\widetilde{w}_\rho$). Applying the quadratic large sieve over $\Q(i)$ of Onodera~\cite{Onodera2009} and Goldmakher--Louvel~\cite[Theorem~1.1]{GoldmakherLouvel2013},
+\[
+  \sum_{\substack{\Norm(\mathfrak{q}) \le Q \\ \mathfrak{q}\text{ odd sqf}}}
+  \Biggl|\sum_{\substack{\Norm(\alpha) \le N \\ \alpha\text{ odd sqf}}} c_\alpha \qsym{\alpha}{\mathfrak{q}}\Biggr|^2
+  \;\ll_\varepsilon\; (Q N)^\varepsilon (Q + N) \sum_\alpha |c_\alpha|^2,
+\]
+bounds the Type~I contribution by $\ll_\varepsilon X^{2\eta + \sigma + \varepsilon}(Q X^{1/2} + Q^{1/2} X) \ll_\varepsilon X Q \cdot X^{2\eta + \sigma - \theta/2 + \varepsilon}$ (since $Q = X^\theta$ with $\frac{1}{2} < \theta < 1$, the dominant factor is $Q^{-1/2} = X^{-\theta/2}$; as $\eta \le \frac{1}{16}$ uniformly on $(\frac{1}{2}, 1)$, we have $\frac{\theta}{2} - (2\eta + \sigma) = \frac{\theta}{2} - \frac{9}{4}\eta > \frac{7}{64} > \frac{\eta}{9}$).
+
+\emph{Step~3 (Type~II via Cauchy--Schwarz over $(\rho, \mu)$, $(\eta_0, \varpi_{0,2})$-decoupling, and Goldmakher--Louvel):} Rewrite $\rho = \mu\nu + h\varpi_0$ as the outer variable:
+\[
+  S_{\mathrm{II}} \;=\; \sum_{\Norm(\mu) \sim M} \alpha_\mu \sum_{\rho} \Lambda_{\Z[i]}(\rho)
+  \sum_{\substack{\Norm(\varpi_0) \sim Q,\; \Norm(\nu) \sim N \\ \mu\nu + h\varpi_0 = \rho}}
+  \Lambda_{\Z[i]}(\varpi_0)\,\mathbf{1}_{c_0}(\varpi_0)\,\beta_\nu\,\Phi\!\left(\frac{\Norm(\mu\nu)}{X}\right)\psi(\mu\nu)\,\qsym{\rho}{\varpi_0}.
+\]
+Applying Cauchy--Schwarz over $(\rho, \mu)$ and replacing $|\Lambda_{\Z[i]}(\rho)|^2 \le (\log 6X)^2$ by a smooth majorant $\Psi_0(\Norm(\rho)/X)$ \emph{completely eliminates $\Lambda_{\Z[i]}(\rho)$}:
+\begin{align*}
+  |S_{\mathrm{II}}|^2 &\;\ll\; X M (\log X)^C \sum_{\Norm(\mu) \sim M} \sum_{\varpi_{0,1}, \varpi_{0,2} \sim Q} \Lambda_{\Z[i]}(\varpi_{0,1})\Lambda_{\Z[i]}(\varpi_{0,2}) \\
+  &\qquad \times \sum_{\substack{\nu_1, \nu_2 \sim N \\ \mu\nu_1 + h\varpi_{0,1} = \mu\nu_2 + h\varpi_{0,2}}}
+  \beta_{\nu_1}\overline{\beta_{\nu_2}}\,\Phi\!\left(\frac{\Norm(\mu\nu_1)}{X}\right)\Phi\!\left(\frac{\Norm(\mu\nu_2)}{X}\right) \\
+  &\qquad\qquad\qquad \times \qsym{\mu\nu_1 + h\varpi_{0,1}}{\varpi_{0,1}}\qsym{\mu\nu_2 + h\varpi_{0,2}}{\varpi_{0,2}}.
+\end{align*}
+\begin{itemize}
+  \item \emph{Diagonal ($\varpi_{0,1} = \varpi_{0,2}$):} $\nu_1 = \nu_2$, contributing $\ll X Q (\log X)^C$ inside the sum, so
+  \[
+    |S_{\mathrm{II}}|_{\mathrm{diag}} \;\ll\; X Q\,(M/Q)^{1/2}(\log X)^C \;\ll\; X Q \cdot X^{-\eta/2}(\log X)^C.
+  \]
+  \item \emph{Off-diagonal ($\varpi_{0,1} \neq \varpi_{0,2}$):} Here $\mu(\nu_2 - \nu_1) = h(\varpi_{0,1} - \varpi_{0,2}) \neq 0$. Since $\mu$ is odd and $h \mid 2$, writing $\varpi_{0,1} - \varpi_{0,2} = \mu\eta_0$ ($0 < \Norm(\eta_0) \le 8Q/M$) gives $\nu_2 = \nu_1 + h\eta_0$. Crucially, \emph{hold $(\eta_0, \varpi_{0,2})$ fixed}: then $\nu_2 = \nu_1 + h\eta_0$ depends \emph{only} on $\nu_1$ (not on $\varpi_{0,1}$ or $\mu$). Writing $\kappa := \mu\nu_1 + h\varpi_{0,1} = \mu\nu_2 + h\varpi_{0,2}$, we have $\kappa \equiv \mu\nu_1 \pmod{\varpi_{0,1}}$, $\kappa \equiv \mu\nu_2 \pmod{\varpi_{0,2}}$, $\mu\eta_0 \equiv -\varpi_{0,2} \pmod{\varpi_{0,1}}$, and $\mu\eta_0 \equiv \varpi_{0,1} \pmod{\varpi_{0,2}}$. By symmetric Gaussian quadratic reciprocity (with $-1 = i^2$ and $\varpi_{0,1}, \varpi_{0,2}$ primary), $\qsym{\varpi_{0,2}}{\varpi_{0,1}}\qsym{\varpi_{0,1}}{\varpi_{0,2}} = 1$, so the quadratic symbol decouples completely:
+  \[
+    \qsym{\kappa}{\varpi_{0,1}}\qsym{\kappa}{\varpi_{0,2}}
+    \;=\; \qsym{\eta_0}{\varpi_{0,1}}\qsym{\eta_0}{\varpi_{0,2}}\,\qsym{\nu_1}{\varpi_{0,1}}\qsym{\nu_1 + h\eta_0}{\varpi_{0,2}}.
+  \]
+  Absorbing $\overline{\beta_{\nu_1 + h\eta_0}}\,\qsym{\nu_1 + h\eta_0}{\varpi_{0,2}}$ into a coefficient $\widetilde{\beta}_{\nu_1}$ depending solely on $\nu_1$ (for fixed $\eta_0, \varpi_{0,2}$), separating $\Phi(\Norm(\mu\nu_1)/X)\Phi(\Norm(\mu(\nu_1 + h\eta_0))/X)$ via Taylor expansion around $\Norm(\mu\nu_1)/X$ followed by Mellin inversion of the multiplicative weight $\Phi(\Norm(\mu)\Norm(\nu_1)/X)$ (at total cost $\ll X^{\sigma + \varepsilon}$, since $|\Norm(\mu\nu_2) - \Norm(\mu\nu_1)|/X \ll (Q/X)^{1/2} = X^{-(1-\theta)/2}$ and $\sigma < \frac{1 - \theta}{2}$), factoring $\nu_1 = s^2 r$ ($r$ odd squarefree; note $\Norm(s) \le N^{1/2} < X^{1/2} < Q < \Norm(\varpi_{0,1})$, so $\varpi_{0,1} \nmid s$ automatically when $\theta > \frac{1}{2}$), and applying Goldmakher--Louvel~\cite[Theorem~1.1]{GoldmakherLouvel2013} over $(r, \varpi_{0,1})$ with $\varpi_{0,1} \in E(\eta_0, \varpi_{0,2}) := \{\varpi_{0,2} + \mu\eta_0 : \Norm(\mu) \sim M\}$ ($|E| \ll M$) yields
+  \[
+    \Sigma_{\mathrm{off}} \;\ll_\varepsilon\; X^{\sigma + 2\varepsilon}\cdot\frac{Q}{M}\cdot Q\cdot M^{1/2}\bigl(N + N^{1/2} Q^{1/2}\bigr).
+  \]
+  Multiplying by $X M (\log X)^C$ and taking square roots gives
+  \[
+    |S_{\mathrm{II}}|_{\mathrm{off}}
+    \;\ll_\varepsilon\; X Q \cdot X^{\sigma/2 + 2\varepsilon}\bigl(M^{-1/4} + (Q/X)^{1/4}\bigr)
+    \;\ll_\varepsilon\; X Q \cdot X^{\sigma/2 - \min(\eta, 1 - \theta)/4 + 2\varepsilon}.
+  \]
+\end{itemize}
+Since $\sigma = \eta/4$ and $\eta \le (1-\theta)/6$, the off-diagonal term saves $\frac{\eta}{4} - \frac{\sigma}{2} - 2\varepsilon = \frac{\eta}{8} - 2\varepsilon$; choosing $\varepsilon = \frac{\eta}{200}$, every regime (cutoff $\sigma = \frac{\eta}{4}$, Type~I $\frac{\theta}{2} - \frac{9}{4}\eta$, diagonal $\frac{\eta}{2}$, and off-diagonal $\frac{\eta}{8} - 2\varepsilon$) saves strictly more than $\delta_0(\theta) = \frac{\eta}{9}$ (verified in exact rational arithmetic in \texttt{verify\_artigo10\_gaussian\_frey.py}), establishing~\eqref{eq:Tchi_Zi}. Finally, for $\frac{1}{2} < \theta < 1$, the unweighted main term $\sum_{\Norm(\varpi_0) \sim Q}\Lambda_{\Z[i]}(\varpi_0)\sum_{\Norm(\varpi) \sim X}\Lambda_{\Z[i]}(\varpi)\Lambda_{\Z[i]}(\varpi + h\varpi_0)$ (restricted to $\varpi \equiv c$, $\varpi_0 \equiv c_0 \pmod{\lambda^5}$) is evaluated asymptotically by the two-dimensional circle method over $\Z[i]$: on minor arcs of $S_Q(h\boldsymbol{\alpha})$, Mitsui's Vinogradov bound over $\Z[i]$~\cite{Mitsui1960} combined with Parseval on $\int |S_X(\boldsymbol{\alpha})|^2\,\mathrm{d}\boldsymbol{\alpha} \ll X\log X$ saves an arbitrary power of $\log X$, while on major arcs of modulus $\Norm(\mathfrak{q}) \le (\log X)^B$, Siegel--Walfisz and zero-density estimates over $\Q(i)$~\cite{Mitsui1960,Hinz1988} (valid well below $\theta > \frac{1}{2}$) evaluate the singular series proportional to $C_2^{\Z[i]} = \prod_{\mathfrak{p}\text{ odd}}(1 - (\Norm(\mathfrak{p}) - 1)^{-2})$, completing the proof of equidistribution across all $32$ cells.
+\end{proof}
+
+\begin{remark}[Analytic frontier for $\frac{1}{3} < \theta \le \frac{1}{2}$ and Chen-pair corollary]\label{rem:frontier}
+\begin{enumerate}
+  \item \emph{Breaking $\theta = \frac{1}{2}$ down to $\theta > \frac{1}{3}$ for $E^{(\varpi, \varpi_0)}_2$:} Replacing Vaughan's identity by Heath-Brown's $K = 3$ identity ($Z = (6X)^{1/3}$) leaves only the smooth bilinear correlation $\delta\nu_1\nu_2 - \delta'\mu_1\mu_2 = 2\varpi_0$ ($\Norm(\delta), \Norm(\delta') < X^\eta$). Crucially, because~\eqref{eq:thick_h2_law} depends on $(\varpi, \varpi_0)$ \emph{only modulo~$4$} (the real quadratic character $\psi_i(\alpha) = \qsym{i}{\alpha}$), the combined character $\chi = \psi\qsym{\cdot}{\varpi_0}$ is purely real quadratic, so $\chi(\delta'\mu_1)^2 = 1$ cancels identically in double $2$D Gaussian Poisson summation, producing Kloosterman sums $S_{\Z[i]}(h\overline{r_\omega}, \ell; \delta'\mu_1)$ on $\Gamma_0(r_\omega\delta') \le \mathrm{SL}_2(\Z[i])$ with \emph{trivial nebentypus}. With Blomer--Brumley's bound $\vartheta_{\mathrm{RP}}/2 = \frac{7}{64}$~\cite{BlomerBrumley2011}, the exact rational exponent balance (\texttt{verify\_artigo10\_gaussian\_frey.py}) gives a positive saving $\frac{25}{64}(1 - \theta) - (2\eta + 14\sigma) > 0$ for every $\theta \in (\frac{1}{3}, 1)$ at $\eta = \min(\frac{\theta-1/3}{2}, \frac{1-\theta}{14})$, $\sigma = \eta/10$. Unlike the rational case~\cite{Arzeno2026A5}, however, the $2$D Fourier phase depends on the \emph{complex argument} $\arg(\mu_1)$ (not merely $|\mu_1|$), so a complete rigorous proof for $\frac{1}{3} < \theta \le \frac{1}{2}$ requires decomposing into angular sectors and invoking Lokvenec-Guleska's full complex Kuznetsov formula~\cite{LokvenecGuleska2004} together with Watt's single-level spectral large sieve for all angular weights $|p| \ll Z_{\mathrm{2D}}$~\cite[Theorems~1 and~4]{Watt2014} (rather than Watt's radial Theorem~10 alone). We therefore state Theorem~\ref{thm:thick}(iii) unconditionally for $\frac{1}{2} < \theta < 1$ and leave the full complex-Kuznetsov execution for $\frac{1}{3} < \theta \le \frac{1}{2}$ to future work.
+  \item \emph{Fixed-shift Chen pairs ($h = 2$, $q_0 = 1$):} By the quantitative Gaussian Chen theorem of~\cite{Arzeno2026Zi}, there exist infinitely many odd primary Gaussian primes $\varpi$ in every class mod~$\lambda^5$ such that $\varpi - 2$ is either prime or a product of two distinct odd Gaussian primes. By~\eqref{eq:pfc_zi_pure}, every semiprime Chen pair $(\varpi, \varpi - 2 = \mathfrak{p}_1\mathfrak{p}_2)$ has $w(E_{\varpi, 2}/\Q(i)) = -1$ (odd $2^\infty$-Selmer corank), whereas every genuine Gaussian twin-prime pair has $w(E_{\varpi, 2}/\Q(i)) = +1$ (with $75\%$ proved rank~$0$ by Theorem~\ref{thm:sel2_twin}). Thus $50/50$ equidistribution of $w(E_{\alpha, 2}/\Q(i))$ over $X^{1/3}$-rough pairs is equivalent to the Gaussian Chowla conjecture in $\Z[i]$.
+\end{enumerate}
+\end{remark}
+
+%==============================================================================
+\section{Reproducible Verification Summary}\label{sec:verify}
+
+All computational assertions in this manuscript are independently reproduced by two standalone Python/PARI scripts (PARI/GP~2.15.4 via \texttt{cypari}, zero failures):
+\begin{enumerate}
+  \item \texttt{verify\_artigo10\_gaussian\_frey.py}: verifies uniform Newton polygons of $\psi_3$ across all $64/64$ primary classes mod~$\lambda^9$ for each of the three families; exhaustively verifies $w_\lambda$ across all $384/384$ covering balls ($64 + 256 + 64$) with $11$ independent \texttt{lfuncheckfeq}~$< 2^{-15}$ functional-equation checks; verifies self-certified full $\Sel_2$ on $40 + 40$ twin-prime curves; verifies Theorem~\ref{thm:sel4} (including $\mathfrak{P}'/\mathfrak{Q}'$-independence and norm-$1$ unit invariance) on $46$ curves for $h = 1 + i$ and $36$ curves for $h = 2$; certifies the three rank-$2$ regulator matrices; verifies all $32 + 32$ self-certified cells of Theorem~\ref{thm:thick}(i)--(ii); and audits all analytic exponents in exact \texttt{fractions.Fraction} arithmetic.
+  \item \texttt{certify\_artigo10\_8selmer.py}: certifies \texttt{bnfcertify}~$= 1$ (GRH-free) on $L' = \Q(i, \sqrt{(1+i)\varpi})$ and computes exact $\Sel_2(E'/\Q(i))$ and exact three-conic Cassels--Tate pairings on $E'$ for all $6$ curves of Table~\ref{tab:sel8} (including two independent local-point seeds, torsion invariance, alternating check, and injected good primes $\{3, 5, 7, 11\}$ on $E_{-3-20i, 1+i}$).
+\end{enumerate}
+
+\begin{thebibliography}{99}
+
+\bibitem{Arzeno2026Zi}
+L.~Arzeno,
+\emph{Level of distribution $66/107$ for Gaussian primes, twin prime upper bounds below $3.23$, and quantitative Chen's theorem in $\Z[i]$},
+preprint, December 2026.
+
+\bibitem{Arzeno2026A5}
+L.~Arzeno,
+\emph{Breaking the $Q = X^{1/2}$ barrier for thickened Frey curves: unconditional power-saving $2$-Selmer equidistribution down to $Q = X^{1/3+\varepsilon}$},
+preprint (Artigo~5), December 2026.
+
+\bibitem{Arzeno2026A7}
+L.~Arzeno,
+\emph{Exact $4$-Selmer Cassels--Tate laws in $\Q(\zeta_8)$, positive-density non-trivial $\Sha[2^\infty] \cong (\Z/2\Z)^2$, and $75\%$ exact $2^\infty$-Selmer corank $\le 1$ on thickened Frey prime triples},
+preprint (Artigo~7), December 2026.
+
+\bibitem{Arzeno2026A8}
+L.~Arzeno,
+\emph{Explicit $4$-Selmer and $8$-Selmer descent on the twin-prime elliptic curve $y^2 = x(x - 2)(x - p)$: Barrucand--Cohn reciprocity, non-trivial $\Sha[2^\infty]$, and certificates up to $200{,}897$-digit conductors},
+preprint (Artigo~8), December 2026.
+
+\bibitem{Arzeno2026A9}
+L.~Arzeno,
+\emph{Explicit $16$-Selmer descent, closed-form quartic splitting, and order-$16$ elements of $\Sha$ on twin-prime and thickened Frey elliptic curves},
+preprint (Artigo~9), December 2026.
+
+\bibitem{Arzeno2026AB}
+L.~Arzeno,
+\emph{The Pellet--Frey--Chowla root-number identity, power-saving parity equidistribution for thickened Frey curves down to $\theta > 1/3$, and elementary obstructions in the $\F_q[T] \leftrightarrow \Z$ analogy},
+preprint (Artigo~B), December 2026.
+
+\bibitem{BlomerBrumley2011}
+V.~Blomer and F.~Brumley,
+\emph{On the Ramanujan conjecture over number fields},
+Ann.\ of Math.\ (2) \textbf{174} (2011), no.~1, 581--605.
+
+\bibitem{Cassels1998}
+J.~W.~S.~Cassels,
+\emph{Second descents for elliptic curves},
+J.\ Reine Angew.\ Math.\ \textbf{494} (1998), 101--127.
+
+\bibitem{Chen2026}
+R.~Chen,
+\emph{On the algebraic and analytic ranks of the twin-prime elliptic curve $y^2 = x(x - 2)(x - p)$},
+arXiv:2610.09370, October 2026.
+
+\bibitem{Dokchitser2008}
+T.~Dokchitser and V.~Dokchitser,
+\emph{Root numbers of elliptic curves in residue characteristic $2$},
+Bull.\ Lond.\ Math.\ Soc.\ \textbf{40} (2008), no.~3, 516--524.
+
+\bibitem{GoldmakherLouvel2013}
+L.~Goldmakher and B.~Louvel,
+\emph{A quadratic large sieve inequality over number fields},
+Math.\ Proc.\ Cambridge Philos.\ Soc.\ \textbf{154} (2013), no.~2, 193--212.
+
+\bibitem{Hatley2009}
+J.~Hatley,
+\emph{On the rank of the elliptic curve $y^2 = x(x - p)(x - 2)$},
+arXiv:0909.1614, September 2009.
+
+\bibitem{Hinz1988}
+J.~G.~Hinz,
+\emph{A generalization of Bombieri's prime number theorem to algebraic number fields},
+Acta Arith.\ \textbf{51} (1988), no.~2, 173--193.
+
+\bibitem{Joshi2025}
+K.~Joshi,
+\emph{On the analytic rank of the twin prime elliptic curve $y^2 = x(x - 2)(x - p)$},
+arXiv:2508.12340, August 2025.
+
+\bibitem{LokvenecGuleska2004}
+H.~Lokvenec-Guleska,
+\emph{Sum formula for $\mathrm{SL}_2$ over imaginary quadratic number fields},
+Ph.D.\ thesis, Universiteit Utrecht, 2004.
+
+\bibitem{Mitsui1960}
+T.~Mitsui,
+\emph{On the Goldbach problem in an algebraic number field, I--II},
+J.\ Math.\ Soc.\ Japan \textbf{12} (1960), 290--372.
+
+\bibitem{Onodera2009}
+K.~Onodera,
+\emph{A generalization of Heath-Brown's quadratic large sieve to $\Q(i)$},
+J.\ Number Theory \textbf{129} (2009), no.~8, 1898--1910.
+
+\bibitem{QiuZhang2002}
+D.~Qiu and X.~Zhang,
+\emph{Mordell--Weil groups and Selmer groups of twin-prime elliptic curves},
+Sci.\ China Ser.\ A \textbf{45} (2002), no.~11, 1372--1380; arXiv:math/0103243.
+
+\bibitem{Watt2014}
+N.~Watt,
+\emph{Spectral large sieve inequalities for Hecke congruence subgroups of $\mathrm{SL}(2, \Z[i])$},
+J.\ Number Theory \textbf{140} (2014), 349--424.
+
+\end{thebibliography}
+
+\end{document}
